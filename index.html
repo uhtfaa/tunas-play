@@ -1,0 +1,4433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TUNAS PLAY – Gamifikasi Layar Sehat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* ==============================================================
+   DESIGN SYSTEM – PASTEL 3D LIGHT MODE (TUNAS PLAY v2)
+   ============================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f5fc;
+  --lavender: #ddd3f8;
+  --lavender-soft: #eee8fd;
+  --lavender-card: #e1d5f9;
+  --ice-card: #d7edfa;
+  --mascot-bg: #e7d9fc;
+  --periwinkle: #747ad8;
+  --periwinkle-dark: #5f65c7;
+  --peach: #f6c293;
+  --peach-soft: #fde7d2;
+  --navy: #191b2e;
+  --navy-soft: #2a2d47;
+  --ink: #1d1f33;
+  --mut: #6e7087;
+  --line: #e9e4f5;
+  --ok: #229965;
+  --ok-bg: #e5f7ee;
+  --warn: #d97706;
+  --warn-bg: #fef3dc;
+  --bad: #d94662;
+  --bad-bg: #fdebf0;
+  --wa: #1fa855;
+  --wa-bg: #e7f9ee;
+  --shadow-sm: 0 6px 18px rgba(42, 45, 71, 0.06);
+  --shadow-md: 0 12px 28px rgba(42, 45, 71, 0.10);
+  --shadow-nav: 0 14px 32px rgba(25, 27, 46, 0.28);
+  --desk-bg: #eef2f8;
+  --phone-bezel: #1e2033;
+  --phone-border: #323552;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 20% 20%, #e5ecfa 0%, #f1eafb 55%, #e7f3fb 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ==============================================================
+   SIMULATOR STAGE & SMARTPHONE FRAME
+   ============================================================== */
+.simulator-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.simulator-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.sim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(116, 122, 216, 0.25);
+  color: var(--navy);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.phone-mockup {
+  width: 100%;
+  max-width: 404px;
+  height: 830px;
+  max-height: calc(100vh - 68px);
+  background: var(--bg);
+  border: 10px solid var(--phone-bezel);
+  border-radius: 46px;
+  box-shadow: 0 28px 65px rgba(25, 27, 46, 0.20), 0 0 0 2px var(--phone-border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.phone-notch-bar {
+  height: 24px;
+  background: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.phone-pill-notch {
+  width: 84px;
+  height: 18px;
+  background: var(--phone-bezel);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.phone-speaker {
+  width: 34px;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+}
+.phone-camera {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3b4270;
+}
+
+.phone-screen {
+  flex: 1;
+  background: var(--bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.phone-screen::-webkit-scrollbar { display: none; }
+
+.phone-home-bar {
+  height: 16px;
+  background: transparent;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  pointer-events: none;
+}
+.phone-home-pill {
+  width: 112px;
+  height: 4px;
+  background: rgba(25, 27, 46, 0.22);
+  border-radius: 999px;
+}
+
+@media (max-width: 480px) {
+  body { background: var(--bg); }
+  .simulator-stage { padding: 0; min-height: 100dvh; }
+  .simulator-header { display: none; }
+  .phone-mockup {
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .phone-notch-bar, .phone-home-bar { display: none; }
+}
+
+/* ==============================================================
+   SCREENS & ANIMATIONS
+   ============================================================== */
+.screen {
+  display: none;
+  min-height: 100%;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  animation: fadeSlide .26s ease-out;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-pad {
+  padding: 16px 18px 104px;
+  flex: 1;
+}
+.page-pad.no-nav {
+  padding-bottom: 34px;
+}
+
+/* ==============================================================
+   SHARED BUTTONS, TAGS & CARDS
+   ============================================================== */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font: 700 14px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  text-decoration: none;
+}
+.btn-pill:active { transform: scale(0.97); }
+.btn-pill:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(25, 27, 46, 0.22);
+}
+.btn-peach {
+  background: var(--peach);
+  color: var(--navy);
+  box-shadow: 0 8px 18px rgba(246, 194, 147, 0.45);
+}
+.btn-soft {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--navy);
+  border: 1.5px solid var(--line);
+}
+.btn-outline {
+  background: #ffffff;
+  color: var(--navy);
+  border: 1.5px solid var(--line);
+}
+.btn-danger-soft {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border: 1.5px solid rgba(217, 70, 98, 0.22);
+}
+.btn-wa {
+  background: var(--wa-bg);
+  color: #13793b;
+  border: 1.5px solid rgba(31, 168, 85, 0.28);
+}
+
+.circle-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform .18s ease;
+}
+.circle-arrow svg { width: 17px; height: 17px; }
+
+.circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s ease;
+  flex-shrink: 0;
+}
+.circle-btn:active { transform: scale(0.94); }
+
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tag-navy { background: var(--navy); color: #ffffff; }
+.tag-purple { background: var(--lavender-soft); color: var(--periwinkle-dark); }
+.tag-peach { background: var(--peach-soft); color: #9a5116; }
+.tag-ok { background: var(--ok-bg); color: var(--ok); }
+.tag-warn { background: var(--warn-bg); color: var(--warn); }
+.tag-bad { background: var(--bad-bg); color: var(--bad); }
+
+.card-clean {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==============================================================
+   SCREEN 0A: WELCOME SCREEN (MIRIP LAYAR 1 REFERENSI)
+   ============================================================== */
+.welcome-screen {
+  background: linear-gradient(180deg, #ddd3f8 0%, #e6defb 58%, #f3effd 100%);
+  padding: 36px 22px 28px;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-deco-star {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.deco-hi {
+  top: 210px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  background: #f5b9b9;
+  border-radius: 36% 64% 58% 42% / 44% 38% 62% 56%;
+  transform: rotate(10deg);
+}
+.deco-tunas {
+  top: 390px;
+  left: 16px;
+  width: 58px;
+  height: 48px;
+  background: #c7bef7;
+  border-radius: 48% 52% 40% 60% / 58% 42% 58% 42%;
+  transform: rotate(-10deg);
+}
+
+.welcome-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  align-self: flex-start;
+  z-index: 3;
+}
+.welcome-top-badge img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.welcome-top-badge span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.welcome-hero-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px -6px 0;
+  z-index: 1;
+}
+.welcome-hero-img {
+  width: 288px;
+  height: 288px;
+  object-fit: cover;
+  border-radius: 36px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 66%, transparent 98%);
+  mask-image: radial-gradient(circle at center, #000 66%, transparent 98%);
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 3;
+  margin-top: 4px;
+}
+.welcome-title {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+.welcome-highlight {
+  display: inline-block;
+  background: var(--periwinkle);
+  color: #ffffff;
+  padding: 2px 11px 4px;
+  border-radius: 10px;
+  margin-top: 2px;
+}
+.welcome-sub {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4f4e6d;
+  margin: 0 0 16px;
+  line-height: 1.4;
+}
+
+.welcome-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.welcome-dots span {
+  height: 6px;
+  width: 6px;
+  border-radius: 999px;
+  background: rgba(25, 27, 46, 0.22);
+}
+.welcome-dots span.active {
+  width: 24px;
+  background: var(--navy);
+}
+
+.welcome-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 3;
+}
+.welcome-cta-help {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--navy);
+  padding: 15px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.9);
+  white-space: nowrap;
+}
+.welcome-cta-start {
+  flex: 1;
+  background: var(--peach);
+  color: var(--navy);
+  border: none;
+  border-radius: 999px;
+  padding: 7px 7px 7px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 800 14.5px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(246, 194, 147, 0.55);
+  transition: transform .15s ease;
+}
+.welcome-cta-start:active { transform: scale(0.98); }
+
+/* ==============================================================
+   CURVED PASTEL HEADER (DIPAKAI DI LOGIN, BERANDA, RIWAYAT, PROFIL)
+   ============================================================== */
+.curved-header {
+  background: linear-gradient(165deg, #e2daf9 0%, #ede8fd 100%);
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  padding: 34px 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.curved-header::before {
+  content: '';
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  top: -60px;
+  right: -40px;
+  pointer-events: none;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.user-greet {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.user-avatar-3d {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--mascot-bg);
+  border: 2.5px solid #ffffff;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.user-avatar-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.greet-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.greet-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c5e7a;
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.page-title-big {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.5px;
+  color: var(--navy);
+  margin: 0;
+}
+.page-title-big em {
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ==============================================================
+   SCREEN 0B: LOGIN SCREEN
+   ============================================================== */
+.login-mascot-box {
+  width: 92px;
+  height: 92px;
+  border-radius: 28px;
+  background: var(--mascot-bg);
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  margin: 6px auto 12px;
+  overflow: hidden;
+}
+.login-mascot-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.field-group {
+  margin-bottom: 13px;
+}
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.field-input {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13.5px 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  transition: border-color .15s, background .15s;
+}
+.field-input:focus {
+  border-color: var(--periwinkle);
+  background: #ffffff;
+}
+.field-eye-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--mut);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.error-banner {
+  display: none;
+  margin-bottom: 12px;
+  background: var(--bad-bg);
+  border: 1.5px solid rgba(217, 70, 98, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bad);
+  line-height: 1.4;
+}
+
+.wa-help-box {
+  margin-top: 14px;
+  background: var(--wa-bg);
+  border: 1.5px solid rgba(31, 168, 85, 0.25);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  transition: transform .15s ease;
+}
+.wa-help-box:active { transform: scale(0.98); }
+.wa-help-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wa-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wa-help-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #126934;
+}
+.wa-help-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #2f7c4b;
+}
+
+/* ==============================================================
+   SCREEN 1: HOME DASHBOARD (STREAK CARD + 2 PASTEL FEATURE CARDS)
+   ============================================================== */
+.streak-hero-card {
+  margin-top: 16px;
+  background: var(--periwinkle);
+  border-radius: 26px;
+  padding: 16px 16px 15px;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(116, 122, 216, 0.32);
+  z-index: 2;
+}
+
+.streak-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.streak-switch {
+  display: inline-flex;
+  background: rgba(25, 27, 46, 0.20);
+  padding: 3px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.streak-tab {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font: 700 11px 'Plus Jakarta Sans', sans-serif;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.streak-tab.active {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+.streak-title {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+.streak-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 3px 0 0;
+}
+
+.streak-trophy-img {
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 18px;
+  flex-shrink: 0;
+  margin: -6px -4px -4px 0;
+  -webkit-mask-image: radial-gradient(circle at center, #000 66%, transparent 98%);
+  mask-image: radial-gradient(circle at center, #000 66%, transparent 98%);
+}
+
+.streak-bar-wrap {
+  margin-top: 12px;
+  position: relative;
+}
+.streak-bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  position: relative;
+}
+.streak-bar-fill {
+  height: 100%;
+  width: 15%;
+  background: linear-gradient(90deg, #ffe0c2, var(--peach));
+  border-radius: 999px;
+  position: relative;
+  transition: width .45s cubic-bezier(0.22, 1, 0.36, 1);
+  min-width: 14px;
+}
+.streak-bar-knob {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3.5px solid var(--peach);
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(25, 27, 46, 0.28);
+}
+
+.attendance-strip {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+.att-chip {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+}
+.att-chip span.att-val {
+  background: rgba(255, 255, 255, 0.24);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+}
+.att-chip.done span.att-val {
+  background: #b7f5d4;
+  color: #115e3b;
+}
+
+/* Feature Pastel Cards (Mirip Lessons & Games di Gambar Referensi) */
+.section-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mut);
+  margin: 2px 0 12px 2px;
+  letter-spacing: 0.2px;
+}
+
+.feature-card {
+  border-radius: 28px;
+  padding: 18px 18px 16px;
+  position: relative;
+  overflow: hidden;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.feature-card:active { transform: scale(0.985); }
+.feature-card:hover .circle-arrow { transform: translate(2px, -2px); }
+
+.feature-card.kid-pastel {
+  background: var(--ice-card);
+  box-shadow: 0 10px 24px rgba(133, 190, 224, 0.26);
+}
+.feature-card.parent-pastel {
+  background: var(--lavender-card);
+  box-shadow: 0 10px 24px rgba(154, 134, 214, 0.26);
+}
+
+.feature-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+.feature-badge-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.feature-mini-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(25, 27, 46, 0.08);
+}
+.feature-badge-title h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+
+.feature-bottom {
+  position: relative;
+  z-index: 2;
+  max-width: 55%;
+  margin-top: 24px;
+}
+.feature-desc {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #424563;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.feature-art {
+  position: absolute;
+  right: -6px;
+  bottom: -8px;
+  width: 152px;
+  height: 152px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(125deg, transparent 5%, #000 32%);
+  mask-image: linear-gradient(125deg, transparent 5%, #000 32%);
+}
+
+/* ==============================================================
+   FLOATING DARK PILL BOTTOM NAVIGATION (MIRIP GAMBAR REFERENSI)
+   ============================================================== */
+.floating-nav-wrap {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: none;
+}
+.floating-nav-wrap.show {
+  display: block;
+}
+
+.floating-nav {
+  background: var(--navy);
+  padding: 7px 9px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-nav);
+}
+
+.nav-item-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 700 12.5px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.nav-item-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.nav-item-btn .nav-label {
+  display: none;
+}
+.nav-item-btn.active {
+  background: var(--peach);
+  color: var(--navy);
+  padding: 0 16px;
+}
+.nav-item-btn.active .nav-label {
+  display: inline;
+}
+
+/* ==============================================================
+   SCREEN 2: RIWAYAT & HASIL EVALUASI (MIRIP LAYAR 3 REFERENSI)
+   ============================================================== */
+.filter-chips-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 14px;
+  scrollbar-width: none;
+}
+.filter-chips-row::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #ffffff;
+  color: var(--mut);
+  font: 700 12.5px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.filter-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-card {
+  border-radius: 24px;
+  padding: 15px 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform .15s ease;
+  border: 1.5px solid transparent;
+}
+.history-card:active { transform: scale(0.985); }
+.history-card.kid-row {
+  background: #ecf6fd;
+  border-color: #d6eaf9;
+}
+.history-card.parent-row {
+  background: #f1ecfd;
+  border-color: #e1d6fa;
+}
+
+.h-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.h-score-pill {
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.h-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.h-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+.h-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==============================================================
+   SCREEN 3: PROFIL & LENCANA STREAK
+   ============================================================== */
+.child-profile-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.badge-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.milestone-tile {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 6px;
+  text-align: center;
+  transition: all .18s;
+}
+.milestone-tile.unlocked {
+  background: linear-gradient(180deg, #fff8ef 0%, #fde7d2 100%);
+  border-color: var(--peach);
+  box-shadow: 0 6px 14px rgba(246, 194, 147, 0.35);
+}
+.milestone-tile.locked {
+  opacity: 0.56;
+  filter: grayscale(0.7);
+}
+.ms-ico {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.ms-days {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.ms-name {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* ==============================================================
+   CHILD PICKER LIST (LAYAR 3 STYLE CARDS)
+   ============================================================== */
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.picker-card {
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  padding: 14px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.picker-card.selected {
+  border-color: var(--periwinkle);
+  background: var(--lavender-soft);
+  box-shadow: 0 8px 20px rgba(116, 122, 216, 0.16);
+}
+.picker-card.done-today {
+  background: #f5faf7;
+  border-color: #cbead9;
+}
+.picker-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.picker-ava {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--lavender-soft);
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.picker-ava img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.action-ico-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.action-ico-badge.wa {
+  background: var(--wa);
+  color: #ffffff;
+}
+.action-ico-badge.logout {
+  background: var(--bad);
+  color: #ffffff;
+}
+.profile-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 10px 10px;
+  border-radius: 999px;
+  font: 700 13.5px 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.profile-action-btn:active { transform: scale(0.98); }
+.profile-action-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.picker-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.picker-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-top: 2px;
+}
+
+.info-strip {
+  background: var(--lavender-soft);
+  border-radius: 16px;
+  padding: 11px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.warn-strip {
+  background: var(--warn-bg);
+  border: 1.5px solid rgba(217, 119, 6, 0.3);
+  border-radius: 18px;
+  padding: 13px 14px;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+/* ==============================================================
+   QUIZ & ROCKET SCREENS
+   ============================================================== */
+.quiz-progress-box {
+  margin-bottom: 14px;
+}
+.quiz-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  gap: 8px;
+}
+.progress-track {
+  height: 9px;
+  background: var(--lavender-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, var(--periwinkle), #a395ef);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+.mascot-q-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.mascot-q-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--mascot-bg);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-speech {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  padding: 7px 11px;
+  border-radius: 999px;
+  font: 700 11.5px 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.btn-speech.speaking {
+  background: var(--peach);
+  border-color: var(--peach);
+}
+
+.options-grid-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.opt-compact {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  transition: all .15s ease;
+  min-height: 52px;
+}
+.opt-compact:hover { border-color: var(--periwinkle); }
+.opt-compact.selected {
+  border-color: var(--periwinkle);
+  background: var(--lavender-soft);
+  box-shadow: 0 6px 16px rgba(116, 122, 216, 0.16);
+}
+.opt-ico {
+  font-size: 20px;
+  flex-shrink: 0;
+  width: 26px;
+  text-align: center;
+}
+.opt-txt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  flex: 1;
+}
+.opt-bullet {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid #cfc9e3;
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.opt-compact.selected .opt-bullet {
+  border-color: var(--periwinkle);
+  background: var(--periwinkle);
+  box-shadow: inset 0 0 0 3.5px #ffffff;
+}
+
+/* Rocket Transition */
+.transition-wrap {
+  text-align: center;
+  padding: 16px 6px;
+}
+.space-sky {
+  width: 100%;
+  height: 230px;
+  background: radial-gradient(circle at 50% 100%, #373b78 0%, #191b2e 100%);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+.rocket-ship {
+  transition: transform .6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 6px 14px rgba(116, 122, 216, 0.55));
+}
+.rocket-ship.active-thruster .thruster-flame {
+  opacity: 1;
+  animation: flicker .1s infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scaleY(0.85); opacity: 0.85; }
+  to { transform: scaleY(1.2); opacity: 1; }
+}
+.rocket-ship.fly-up {
+  transform: translateY(-280px) scale(0.6);
+  transition: transform 1.2s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+.launch-platform {
+  width: 130px;
+  height: 12px;
+  background: #474c8a;
+  border-radius: 6px;
+  margin-top: -6px;
+}
+
+/* Result & Radar */
+.result-hero-box {
+  text-align: center;
+  padding: 6px 6px 14px;
+}
+.result-mascot-3d {
+  width: 92px;
+  height: 92px;
+  border-radius: 28px;
+  background: var(--mascot-bg);
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  margin: 0 auto 10px;
+  overflow: hidden;
+}
+.result-mascot-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chart-container {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.radar-svg {
+  width: 100%;
+  max-width: 270px;
+  height: 196px;
+  margin: 0 auto;
+  display: block;
+}
+.advice-card {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--periwinkle);
+  border-radius: 16px;
+  padding: 12px 13px;
+  margin-bottom: 9px;
+}
+.advice-card h4 {
+  margin: 4px 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.advice-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--mut);
+  line-height: 1.48;
+  font-weight: 600;
+}
+
+/* Detail Modal for History Item */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 27, 46, 0.48);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 200;
+  padding: 12px;
+}
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeSlide .2s ease-out;
+}
+.modal-sheet {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 20px 18px 22px;
+  box-shadow: 0 -10px 34px rgba(25, 27, 46, 0.22);
+}
+
+/* Toast & Confetti */
+.toast {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--navy);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(25, 27, 46, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: all .24s ease;
+  z-index: 9999;
+  max-width: 90vw;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#confettiCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 500;
+}
+</style>
+</head>
+<body>
+
+<div class="simulator-stage">
+  <div class="simulator-header">
+    <div class="sim-pill">
+      <span>📱</span>
+      <span>TUNAS PLAY • Layar Sehat Keluarga</span>
+    </div>
+  </div>
+
+  <div class="phone-mockup">
+    <div class="phone-notch-bar">
+      <div class="phone-pill-notch">
+        <div class="phone-camera"></div>
+        <div class="phone-speaker"></div>
+      </div>
+    </div>
+
+    <div class="phone-screen" id="phoneScreen">
+      <canvas id="confettiCanvas"></canvas>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 0A: WELCOME / ONBOARDING                                -->
+      <!-- ============================================================== -->
+      <div class="screen welcome-screen active" id="screenWelcome">
+        <div class="welcome-deco-star deco-hi">Hai!</div>
+
+        <div class="welcome-top-badge">
+          <img src="assets/mascot-tunas-3d.jpg" alt="Maskot Tunas">
+          <span>TUNAS PLAY</span>
+        </div>
+
+        <div class="welcome-hero-wrap">
+          <img class="welcome-hero-img" src="assets/welcome-hero-3d.jpg" alt="Ilustrasi Tunas Play">
+        </div>
+
+        <div class="welcome-copy">
+          <h1 class="welcome-title">
+            Mulai Kebiasaan<br>
+            <span class="welcome-highlight">Layar Sehat</span><br>
+            Bersama
+          </h1>
+          <p class="welcome-sub" style="margin-bottom:22px;">Kuis harian anak & pantauan Bunda dalam satu aplikasi.</p>
+
+          <div class="welcome-cta-row">
+            <a class="welcome-cta-help" href="https://wa.me/6285134514168?text=Halo%20Admin%20TUNAS%20PLAY%2C%20saya%20butuh%20bantuan%20mengenai%20akun%20TUNAS%20PLAY." target="_blank" rel="noopener noreferrer">
+              Bantuan
+            </a>
+            <button class="welcome-cta-start" onclick="goScreen('screenLogin')">
+              <span>Mulai</span>
+              <span class="circle-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 0B: GERBANG LOGIN                                       -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenLogin">
+        <div class="curved-header" style="text-align:center;padding-bottom:24px;">
+          <div class="header-row" style="margin-bottom:6px;">
+            <button class="circle-btn" onclick="goScreen('screenWelcome')" title="Kembali">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="pill-tag tag-purple">Komunitas TUNAS</span>
+            <div style="width:40px;"></div>
+          </div>
+
+          <div class="login-mascot-box">
+            <img src="assets/mascot-tunas-3d.jpg" alt="Maskot Tunas 3D">
+          </div>
+          <h2 class="page-title-big" style="font-size:23px;">Masuk <em>Akun</em></h2>
+          <p style="margin:5px 0 0;font-size:12.5px;font-weight:600;color:#5a5c78;">Gunakan akun terdaftar Kader TUNAS.</p>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div class="card-clean" style="padding:18px;">
+            <div class="field-group">
+              <label class="field-label" for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" class="field-input" placeholder="nama@email.com" onkeydown="if(event.key==='Enter') handleLoginSubmit()">
+            </div>
+
+            <div class="field-group" style="margin-bottom:16px;">
+              <label class="field-label" for="loginPassword">Kata Sandi</label>
+              <div class="field-wrap">
+                <input type="password" id="loginPassword" class="field-input" style="padding-right:42px;" placeholder="Masukkan kata sandi" onkeydown="if(event.key==='Enter') handleLoginSubmit()">
+                <button type="button" class="field-eye-btn" onclick="togglePasswordVisibility()" title="Tampilkan sandi" aria-label="Tampilkan sandi">
+                  <svg id="eyeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="loginErrorBox" class="error-banner"></div>
+
+            <button class="btn-pill btn-navy" id="btnLoginSubmit" onclick="handleLoginSubmit()" style="width:100%;justify-content:space-between;padding:8px 8px 8px 22px;">
+              <span>Masuk Sekarang</span>
+              <span class="circle-arrow" style="background:var(--peach);color:var(--navy);width:36px;height:36px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Bantuan Lupa Password via WhatsApp Admin -->
+          <a class="wa-help-box" href="https://wa.me/6285134514168?text=Halo%20Admin%20TUNAS%20PLAY%2C%20saya%20lupa%20kata%20sandi%20akun%20saya.%20Mohon%20bantuannya." target="_blank" rel="noopener noreferrer">
+            <div class="wa-help-left">
+              <div class="wa-ico">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.94 11.94 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.84h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.92 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              </div>
+              <div>
+                <div class="wa-help-title">Lupa kata sandi?</div>
+                <div class="wa-help-sub">Hubungi Admin via WhatsApp</div>
+              </div>
+            </div>
+            <span class="circle-arrow" style="width:30px;height:30px;background:#1fa855;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 1: BERANDA UTAMA (TAB 1)                                -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenHome">
+        <div class="curved-header">
+          <div class="header-row">
+            <div class="user-greet">
+              <div class="user-avatar-3d">
+                <img src="assets/mascot-tunas-3d.jpg" alt="Avatar">
+              </div>
+              <div style="min-width:0;">
+                <h2 class="greet-title" id="homeWelcomeTitle">Hai, Bunda!</h2>
+                <p class="greet-sub" id="homeHeaderProgress">🔥 Absensi harian siap</p>
+              </div>
+            </div>
+
+            <button class="circle-btn" id="soundToggle" onclick="toggleSound()" title="Suara">🔊</button>
+          </div>
+
+          <!-- KARTU STREAK & ABSENSI HARIAN (MIRIP LEVEL 1 CARD) -->
+          <div class="streak-hero-card">
+            <div class="streak-top-row">
+              <div style="flex:1;min-width:0;">
+                <div class="streak-switch">
+                  <button class="streak-tab active" id="tabStreakKid" onclick="switchStreakCardMode('kid')">Anak</button>
+                  <button class="streak-tab" id="tabStreakParent" onclick="switchStreakCardMode('parent')">Bunda</button>
+                </div>
+                <h3 class="streak-title" id="streakCardTitle">Streak 0 Hari</h3>
+                <p class="streak-sub" id="streakCardSub">3 hari lagi ke Lencana Tunas Rajin</p>
+              </div>
+              <img class="streak-trophy-img" src="assets/trophy-3d.jpg" alt="Piala 3D">
+            </div>
+
+            <div class="streak-bar-wrap">
+              <div class="streak-bar-track">
+                <div class="streak-bar-fill" id="streakProgressFill">
+                  <div class="streak-bar-knob"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="attendance-strip">
+              <div class="att-chip" id="attChipKid">
+                <span>🧒 Anak</span>
+                <span class="att-val" id="attValKid">0/1</span>
+              </div>
+              <div class="att-chip" id="attChipParent">
+                <span>👩 Bunda</span>
+                <span class="att-val" id="attValParent">0/1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-pad">
+          <div class="section-label">Aktivitas Hari Ini</div>
+
+          <!-- KARTU 1: KUIS ANAK -->
+          <div class="feature-card kid-pastel" id="homeCardKid" onclick="chooseRoleStart('kid')">
+            <div class="feature-top">
+              <div class="feature-badge-title">
+                <div class="feature-mini-ico">🎯</div>
+                <h3 id="homeKidCardTitle">Kuis Anak</h3>
+              </div>
+              <span class="circle-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+
+            <div class="feature-bottom">
+              <p class="feature-desc" id="homeKidCardDesc">Cek kebiasaan layar seru bersama Tunas.</p>
+              <span class="pill-tag tag-navy" id="homeKidStatusPill">Siap • 1x/hari</span>
+            </div>
+
+            <img class="feature-art" src="assets/kid-quiz-3d.jpg" alt="Ilustrasi Kuis Anak">
+          </div>
+
+          <!-- KARTU 2: EVALUASI BUNDA -->
+          <div class="feature-card parent-pastel" id="homeCardParent" onclick="chooseRoleStart('parent')">
+            <div class="feature-top">
+              <div class="feature-badge-title">
+                <div class="feature-mini-ico">📋</div>
+                <h3>Evaluasi Bunda</h3>
+              </div>
+              <span class="circle-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+
+            <div class="feature-bottom">
+              <p class="feature-desc" id="homeParentCardDesc">Pantau pola layar anak di rumah.</p>
+              <span class="pill-tag tag-navy" id="homeParentStatusPill">Siap • 1x/anak</span>
+            </div>
+
+            <img class="feature-art" src="assets/parent-eval-3d.jpg" alt="Ilustrasi Anak dan Bunda">
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 2: RIWAYAT & HASIL EVALUASI (TAB 2)                     -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenHistory">
+        <div class="curved-header" style="padding-bottom:20px;">
+          <div class="header-row" style="align-items:flex-end;">
+            <div>
+              <h2 class="page-title-big">Riwayat<br><em>Evaluasi</em></h2>
+            </div>
+            <span class="pill-tag tag-navy" id="histCountTag">0 Catatan</span>
+          </div>
+        </div>
+
+        <div class="page-pad">
+          <div class="filter-chips-row">
+            <button class="filter-chip active" onclick="filterHistory('all', this)">Semua</button>
+            <button class="filter-chip" onclick="filterHistory('kid', this)">Anak</button>
+            <button class="filter-chip" onclick="filterHistory('parent', this)">Bunda</button>
+            <button class="filter-chip" onclick="filterHistory('minggu', this)">Minggu Ini</button>
+          </div>
+
+          <div class="history-list" id="historyContainer"></div>
+
+          <p style="text-align:center;font-size:11.5px;font-weight:600;color:var(--mut);margin:16px 0 0;">
+            Riwayat tersimpan 90 hari.
+          </p>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 3: PROFIL & ETALASE LENCANA (TAB 3)                     -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenProfile">
+        <div class="curved-header" style="padding-bottom:22px;">
+          <div class="header-row">
+            <div class="user-greet">
+              <div class="user-avatar-3d" style="width:54px;height:54px;">
+                <img src="assets/mascot-tunas-3d.jpg" alt="Profil">
+              </div>
+              <div style="min-width:0;">
+                <span class="pill-tag tag-ok" style="margin-bottom:4px;">Akun Orang Tua</span>
+                <h2 class="greet-title" id="profParentName" style="font-size:17px;">Bunda</h2>
+                <p class="greet-sub" id="profParentEmail">email@tunas.id</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-pad">
+          <!-- Daftar Anak -->
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="section-label" style="margin:0;">Daftar Ananda</span>
+            <span class="pill-tag tag-purple" id="profParentChildCount">0 Anak</span>
+          </div>
+          <div id="profParentChildrenList"></div>
+
+          <!-- Etalase Lencana Streak -->
+          <div class="card-clean" style="margin-top:14px;padding:15px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h4 style="margin:0;font-size:14px;font-weight:800;color:var(--navy);">🏆 Lencana Streak</h4>
+              <div class="streak-switch" style="background:var(--surface);margin:0;">
+                <button class="streak-tab active" id="profBadgeTabKid" style="color:var(--navy);" onclick="renderProfileBadges('kid')">Anak</button>
+                <button class="streak-tab" id="profBadgeTabParent" style="color:var(--mut);" onclick="renderProfileBadges('parent')">Bunda</button>
+              </div>
+            </div>
+            <p id="profBadgeSummary" style="margin:6px 0 0;font-size:11.5px;font-weight:600;color:var(--mut);">Kumpulkan streak 3, 7, 14, hingga 30 hari.</p>
+            <div class="badge-shelf-grid" id="profileBadgesGrid"></div>
+          </div>
+
+          <!-- Bantuan & Keluar -->
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+            <a class="profile-action-btn btn-wa" href="https://wa.me/6285134514168?text=Halo%20Admin%20TUNAS%20PLAY%2C%20saya%20ingin%20bertanya%20mengenai%20akun%20TUNAS%20PLAY." target="_blank" rel="noopener noreferrer">
+              <span class="profile-action-left">
+                <span class="action-ico-badge wa">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.94 11.94 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.84h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.92 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                </span>
+                <span>Hubungi Admin (WhatsApp)</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <button class="profile-action-btn btn-danger-soft" onclick="handleLogout()">
+              <span class="profile-action-left">
+                <span class="action-ico-badge logout">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </span>
+                <span>Keluar Akun</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 4: PILIH ANANDA (KUIS ANAK)                             -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenKidSelect">
+        <div class="curved-header" style="padding-bottom:20px;">
+          <div class="header-row" style="margin-bottom:10px;">
+            <button class="circle-btn" onclick="goScreen('screenHome')" title="Kembali">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="pill-tag tag-purple">Kuis Anak • 1x/hari</span>
+            <div style="width:40px;"></div>
+          </div>
+          <h2 class="page-title-big" style="font-size:24px;">Pilih <em>Ananda</em></h2>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div class="picker-list" id="kidProfileGrid"></div>
+
+          <div class="info-strip" id="kidRouteInfoBox">
+            <div style="font-weight:800;" id="kidRouteTitle">Kategori B (6–11 Tahun)</div>
+            <div style="color:var(--mut);font-size:11.5px;margin-top:2px;" id="kidRouteDesc">Soal disesuaikan usia ananda.</div>
+          </div>
+
+          <div id="kidDoneTodayNotice" class="warn-strip" style="display:none;background:var(--ok-bg);border-color:rgba(34,153,101,0.28);">
+            <b style="color:var(--ok);">✅ Kuis hari ini sudah selesai!</b><br>
+            <span style="font-size:11.5px;color:#2c5e47;">Lanjut lagi besok untuk menjaga streak ya.</span>
+          </div>
+
+          <div id="toddlerWarningNotice" class="warn-strip" style="display:none;">
+            <b>👶 Khusus Balita (0–5 Tahun)</b><br>
+            <span style="font-size:11.5px;">Balita dievaluasi lewat <b>Evaluasi Bunda (Kategori A)</b>.</span>
+            <button class="btn-pill btn-navy" onclick="switchToParentModeForToddler()" style="width:100%;margin-top:10px;padding:10px 14px;font-size:12.5px;">
+              Buka Evaluasi Bunda ↗
+            </button>
+          </div>
+
+          <button class="btn-pill btn-peach" id="btnLaunchRocket" onclick="startRocketIntro()" style="width:100%;justify-content:space-between;padding:8px 8px 8px 22px;">
+            <span>Mulai Kuis</span>
+            <span class="circle-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 5: PILIH ANANDA (EVALUASI BUNDA)                        -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenParentSelectChild">
+        <div class="curved-header" style="padding-bottom:20px;">
+          <div class="header-row" style="margin-bottom:10px;">
+            <button class="circle-btn" onclick="goScreen('screenHome')" title="Kembali">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="pill-tag tag-ok" id="parentQuotaPill">0/1 Anak Hari Ini</span>
+            <div style="width:40px;"></div>
+          </div>
+          <h2 class="page-title-big" style="font-size:24px;">Evaluasi <em>Ananda</em></h2>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div class="picker-list" id="parentKidProfileGrid"></div>
+
+          <div class="info-strip" id="parentRouteInfoBox" style="background:var(--ok-bg);">
+            <div style="font-weight:800;color:var(--ok);" id="parentRouteTitle">Kategori D (6–15 Tahun)</div>
+            <div style="color:#365747;font-size:11.5px;margin-top:2px;" id="parentRouteDesc">Evaluasi pola layar anak di rumah.</div>
+          </div>
+
+          <div id="parentDoneTodayNotice" class="warn-strip" style="display:none;background:var(--ok-bg);border-color:rgba(34,153,101,0.28);">
+            <b style="color:var(--ok);">✅ Evaluasi ananda hari ini selesai!</b><br>
+            <span style="font-size:11.5px;color:#2c5e47;">Bunda bisa memilih anak lain atau lanjut besok.</span>
+          </div>
+
+          <button class="btn-pill btn-navy" id="btnStartParentQuiz" onclick="startParentQuiz()" style="width:100%;justify-content:space-between;padding:8px 8px 8px 22px;">
+            <span>Mulai Evaluasi</span>
+            <span class="circle-arrow" style="background:var(--peach);color:var(--navy);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 6: TRANSISI ROKET AWAL                                  -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenLaunchIntro">
+        <div class="page-pad no-nav" style="display:flex;flex-direction:column;justify-content:center;padding-top:46px;">
+          <div class="card-clean" style="padding:18px;">
+            <div class="transition-wrap">
+              <div class="space-sky">
+                <div class="rocket-ship" id="introRocket">
+                  <svg viewBox="0 0 72 105" width="68" height="98" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="bodyGradIntro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e5dffb"/></linearGradient>
+                      <linearGradient id="wingGradIntro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6c293"/><stop offset="100%" stop-color="#747ad8"/></linearGradient>
+                      <linearGradient id="flameGradIntro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffdd00"/><stop offset="55%" stop-color="#ff7a29"/><stop offset="100%" stop-color="#ff2e55"/></linearGradient>
+                    </defs>
+                    <path class="thruster-flame" d="M30 75 Q36 100 42 75 Q36 82 30 75 Z" fill="url(#flameGradIntro)" opacity="0"/>
+                    <path d="M22 60 L10 74 L22 70 Z" fill="url(#wingGradIntro)"/>
+                    <path d="M50 60 L62 74 L50 70 Z" fill="url(#wingGradIntro)"/>
+                    <path d="M22 62 Q20 30 36 10 Q52 30 50 62 Q36 67 22 62 Z" fill="url(#bodyGradIntro)" stroke="#d9d1f6" stroke-width="1.5"/>
+                    <path d="M26 24 Q36 10 46 24 Z" fill="url(#wingGradIntro)"/>
+                    <circle cx="36" cy="38" r="8" fill="#747ad8" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="36" cy="38" r="5.5" fill="#191b2e"/>
+                    <circle cx="34" cy="36" r="2" fill="#ffffff" opacity="0.85"/>
+                    <rect x="28" y="65" width="16" height="5" rx="2" fill="#747ad8"/>
+                  </svg>
+                </div>
+                <div class="launch-platform"></div>
+              </div>
+
+              <h3 style="font-size:17px;font-weight:800;margin:14px 0 4px;color:var(--navy);" id="introStatusText">Siap Meluncur... 🚀</h3>
+              <p style="font-size:12px;color:var(--mut);font-weight:600;margin:0 0 16px;">Jawab 4 misi singkat bersama Tunas!</p>
+              <button class="btn-pill btn-outline" onclick="skipIntro()" style="padding:9px 18px;font-size:12.5px;">Lewati ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 7: KUIS ANAK                                            -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenKidQuiz">
+        <div class="curved-header" style="padding-bottom:18px;">
+          <div class="header-row">
+            <button class="circle-btn" onclick="prevKidQ()" title="Kembali">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="pill-tag tag-navy" id="kidCounterText">Soal 1/4</span>
+            <button class="btn-speech" id="btnSpeechKid" onclick="speakCurrentKidQ()">🔊 Dengar</button>
+          </div>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div class="quiz-progress-box">
+            <div class="quiz-progress-top">
+              <span class="pill-tag tag-purple" id="kidZoneBadge">Kategori B</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="kidFillBar"></div>
+            </div>
+          </div>
+
+          <div class="card-clean" style="padding:16px;">
+            <div class="mascot-q-row">
+              <img class="mascot-q-img" src="assets/mascot-tunas-3d.jpg" alt="Tunas">
+              <h3 id="kidQuestionText" style="margin:0;font-size:15px;font-weight:800;line-height:1.38;color:var(--navy);flex:1;">Pertanyaan</h3>
+            </div>
+
+            <div class="options-grid-compact" id="kidOptionsBox"></div>
+
+            <div style="display:flex;gap:10px;margin-top:16px;">
+              <button class="btn-pill btn-outline" id="btnKidBack" onclick="prevKidQ()" style="padding:12px 15px;font-size:13px;">Kembali</button>
+              <button class="btn-pill btn-navy" id="btnKidNext" onclick="nextKidQ()" style="flex:1;font-size:13.5px;">Lanjut ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 8: TRANSISI ROKET PENUTUP                               -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenLaunchOutro">
+        <div class="page-pad no-nav" style="display:flex;flex-direction:column;justify-content:center;padding-top:46px;">
+          <div class="card-clean" style="padding:18px;">
+            <div class="transition-wrap">
+              <div class="space-sky">
+                <div class="rocket-ship" id="outroRocket">
+                  <svg viewBox="0 0 72 105" width="68" height="98" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="bodyGradOutro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e5dffb"/></linearGradient>
+                      <linearGradient id="wingGradOutro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#229965"/><stop offset="100%" stop-color="#747ad8"/></linearGradient>
+                      <linearGradient id="flameGradOutro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffdd00"/><stop offset="55%" stop-color="#ff7a29"/><stop offset="100%" stop-color="#ff2e55"/></linearGradient>
+                    </defs>
+                    <path class="thruster-flame" d="M30 75 Q36 105 42 75 Q36 85 30 75 Z" fill="url(#flameGradOutro)" opacity="1"/>
+                    <path d="M22 60 L10 74 L22 70 Z" fill="url(#wingGradOutro)"/>
+                    <path d="M50 60 L62 74 L50 70 Z" fill="url(#wingGradOutro)"/>
+                    <path d="M22 62 Q20 30 36 10 Q52 30 50 62 Q36 67 22 62 Z" fill="url(#bodyGradOutro)" stroke="#d9d1f6" stroke-width="1.5"/>
+                    <path d="M26 24 Q36 10 46 24 Z" fill="url(#wingGradOutro)"/>
+                    <circle cx="36" cy="38" r="8" fill="#747ad8" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="36" cy="38" r="5.5" fill="#191b2e"/>
+                    <circle cx="34" cy="36" r="2" fill="#ffffff" opacity="0.85"/>
+                    <rect x="28" y="65" width="16" height="5" rx="2" fill="#747ad8"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 style="font-size:18px;font-weight:800;margin:14px 0 4px;color:var(--ok);">Misi Selesai! 🚀</h3>
+              <p style="font-size:12px;color:var(--mut);font-weight:600;margin:0;">Menyiapkan hasil & lencanamu...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 9: HASIL KUIS ANAK                                      -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenKidResult">
+        <div class="curved-header" style="padding-bottom:18px;">
+          <div class="result-hero-box">
+            <div class="result-mascot-3d" id="kidResultMedal">
+              <img src="assets/mascot-tunas-3d.jpg" alt="Tunas Bahagia">
+            </div>
+            <h2 style="font-size:21px;font-weight:800;margin:0 0 4px;color:var(--navy);" id="kidResultTitle">Hebat!</h2>
+            <p style="font-size:12.5px;color:#575975;font-weight:600;margin:0 0 8px;" id="kidResultDesc">Peta kebiasaan layarmu.</p>
+            <span class="pill-tag tag-navy" id="kidResultCategoryTag">Penjelajah Layar</span>
+          </div>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div class="chart-container">
+            <span style="font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px;display:block;">Peta 4 Dimensi Layar Sehat</span>
+            <svg class="radar-svg" viewBox="0 0 300 220" id="kidResultRadar"></svg>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h4 style="margin:0;font-size:13px;font-weight:800;color:var(--navy);">🏆 Lencana Diraih</h4>
+              <span class="pill-tag tag-peach" id="newBadgeCountTag">+1 Lencana</span>
+            </div>
+            <div id="dynamicKidBadgesGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <h4 style="margin:0 0 8px;font-size:13px;font-weight:800;color:var(--navy);">💡 Rekomendasi Rujukan</h4>
+            <div id="kidAdviceContainer"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <button class="btn-pill btn-navy" id="btnSaveKidResult" onclick="saveKidResultToHistory()">💾 Simpan & Selesai</button>
+            <button class="btn-pill btn-outline" onclick="goScreen('screenHome')">Kembali ke Beranda</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 10: KUIS MODE ORANG TUA                                 -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenParentQuiz">
+        <div class="curved-header" style="padding-bottom:18px;">
+          <div class="header-row" style="margin-bottom:10px;">
+            <button class="circle-btn" onclick="prevParentQ()" title="Kembali">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <span class="pill-tag tag-navy" id="parentCounterText">Soal 1/4</span>
+            <button class="btn-speech" id="btnSpeechParent" onclick="speakCurrentParentQ()">🔊 Dengar</button>
+          </div>
+          <h3 style="font-size:16px;font-weight:800;margin:0;color:var(--navy);" id="parentQuizMainTitle">Evaluasi Bunda</h3>
+          <p style="font-size:11.5px;font-weight:600;margin:3px 0 0;color:#5a5c78;" id="parentQuizSubTitle">Instrumen pendampingan TUNAS</p>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div class="quiz-progress-box">
+            <div class="quiz-progress-top">
+              <span class="pill-tag tag-ok" id="parentZoneBadge">Bagian 1</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="parentFillBar"></div>
+            </div>
+          </div>
+
+          <div class="card-clean" style="padding:16px;">
+            <h3 id="parentQuestionText" style="margin:0 0 14px;font-size:15px;font-weight:800;line-height:1.4;color:var(--navy);">Pertanyaan</h3>
+
+            <div class="options-grid-compact" id="parentOptionsBox"></div>
+
+            <div style="display:flex;gap:10px;margin-top:16px;">
+              <button class="btn-pill btn-outline" id="btnParentBack" onclick="prevParentQ()" style="padding:12px 15px;font-size:13px;">Kembali</button>
+              <button class="btn-pill btn-navy" id="btnParentNext" onclick="nextParentQ()" style="flex:1;font-size:13.5px;">Lanjut ➔</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 11: HASIL EVALUASI BUNDA                                -->
+      <!-- ============================================================== -->
+      <div class="screen" id="screenParentResult">
+        <div class="curved-header" style="padding-bottom:18px;">
+          <div class="result-hero-box">
+            <span class="pill-tag tag-purple" id="parentResultCategoryTag" style="margin-bottom:6px;">Kategori D</span><br>
+            <span class="pill-tag tag-navy" id="parentScoreBadge" style="font-size:13px;padding:6px 14px;">Skor: 85/100</span>
+            <h2 style="font-size:19px;font-weight:800;margin:10px 0 4px;color:var(--ok);" id="parentStatusTitle">Pendampingan Prima</h2>
+            <p style="font-size:12px;color:#575975;font-weight:600;margin:0;" id="parentResultDesc">Hasil evaluasi pola layar anak.</p>
+          </div>
+        </div>
+
+        <div class="page-pad no-nav">
+          <div id="parentStreakEarnedBox" style="display:none;margin-bottom:12px;" class="info-strip"></div>
+
+          <div class="chart-container">
+            <span style="font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px;display:block;">Diagram Radar Pendampingan</span>
+            <svg class="radar-svg" viewBox="0 0 300 220" id="parentResultRadar"></svg>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <h4 style="margin:0 0 8px;font-size:13px;font-weight:800;color:var(--navy);">📋 Rekomendasi Rujukan</h4>
+            <div id="parentAdviceContainer"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <button class="btn-pill btn-navy" id="btnSaveParentResult" onclick="saveParentResultToHistory()">💾 Simpan & Selesai</button>
+            <button class="btn-pill btn-outline" onclick="goScreen('screenHome')">Kembali ke Beranda</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phone-screen -->
+
+    <!-- FLOATING DARK PILL BOTTOM NAVIGATION (3 MENU UTAMA) -->
+    <div class="floating-nav-wrap" id="floatingBottomNav">
+      <nav class="floating-nav" aria-label="Navigasi Utama">
+        <button class="nav-item-btn active" id="navBtnHome" onclick="openMainTab('screenHome')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+          <span class="nav-label">Beranda</span>
+        </button>
+        <button class="nav-item-btn" id="navBtnHistory" onclick="openMainTab('screenHistory')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span class="nav-label">Riwayat</span>
+        </button>
+        <button class="nav-item-btn" id="navBtnProfile" onclick="openMainTab('screenProfile')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+          <span class="nav-label">Profil</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- MODAL RINGKASAN DETAIL RIWAYAT -->
+    <div class="modal-backdrop" id="historyDetailModal" onclick="if(event.target===this) closeHistoryDetail()">
+      <div class="modal-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="pill-tag tag-purple" id="modalHistRole">Evaluasi</span>
+          <button class="circle-btn" style="width:32px;height:32px;background:var(--surface);" onclick="closeHistoryDetail()">✕</button>
+        </div>
+        <h3 style="margin:0 0 4px;font-size:17px;font-weight:800;color:var(--navy);" id="modalHistTitle">Judul</h3>
+        <p style="margin:0 0 14px;font-size:12px;font-weight:600;color:var(--mut);" id="modalHistDate">Tanggal</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--surface);border-radius:16px;padding:12px;text-align:center;">
+            <div style="font-size:11px;font-weight:700;color:var(--mut);">Skor</div>
+            <div style="font-size:22px;font-weight:800;color:var(--navy);" id="modalHistScore">0%</div>
+          </div>
+          <div style="background:var(--lavender-soft);border-radius:16px;padding:12px;text-align:center;">
+            <div style="font-size:11px;font-weight:700;color:var(--mut);">Lencana</div>
+            <div style="font-size:13px;font-weight:800;color:var(--periwinkle-dark);margin-top:4px;" id="modalHistBadge">-</div>
+          </div>
+        </div>
+        <div class="info-strip" style="margin-bottom:14px;">
+          <div style="font-size:11px;color:var(--mut);">Predikat</div>
+          <div style="font-weight:800;margin-top:2px;" id="modalHistStatus">-</div>
+        </div>
+        <button class="btn-pill btn-navy" style="width:100%;" onclick="closeHistoryDetail()">Tutup</button>
+      </div>
+    </div>
+
+    <div class="phone-home-bar">
+      <div class="phone-home-pill"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================== -->
+<!-- JAVASCRIPT ENGINE + SUPABASE + ABSENSI HARIAN & STREAK         -->
+<!-- ============================================================== -->
+<script>
+/* ==============================================================
+   KONFIGURASI SUPABASE CLOUD DATABASE (POSTGRESQL)
+   Terhubung ke Project Supabase: vuguhinixsryczqtcnsr
+   ============================================================== */
+const SUPABASE_URL = 'https://vuguhinixsryczqtcnsr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_zGUauhKjnDnqihy6itx2-A_P9kNNEvN';
+
+function isSupabaseConfigured() {
+  return Boolean(
+    SUPABASE_URL &&
+    SUPABASE_ANON_KEY &&
+    SUPABASE_URL.startsWith('http') &&
+    !SUPABASE_URL.includes('YOUR_')
+  );
+}
+
+function getSupabaseHeaders(extra = {}) {
+  const headers = {
+    'apikey': SUPABASE_ANON_KEY,
+    'Content-Type': 'application/json'
+  };
+  if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
+    headers['Authorization'] = 'Bearer ' + SUPABASE_ANON_KEY;
+  }
+  return Object.assign(headers, extra);
+}
+
+/* ==============================================================
+   KONSTANTA STREAK HARIAN & LENCANA (3 -> 7 -> 14 -> 30 HARI)
+   ============================================================== */
+const STREAK_MILESTONES = [
+  { days: 3,  icon: '🌱', kidTitle: 'Tunas Rajin',     parentTitle: 'Bunda Telaten' },
+  { days: 7,  icon: '⭐', kidTitle: 'Bintang Sepekan', parentTitle: 'Bunda Hebat' },
+  { days: 14, icon: '🏅', kidTitle: 'Juara Layar',     parentTitle: 'Bunda Teladan' },
+  { days: 30, icon: '👑', kidTitle: 'Master Tunas',    parentTitle: 'Keluarga Juara' }
+];
+
+function toLocalDateKey(input) {
+  const d = (input instanceof Date) ? input : new Date(input || Date.now());
+  if (isNaN(d.getTime())) return '';
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getTodayKey() {
+  return toLocalDateKey(new Date());
+}
+
+function shiftDateKey(dateKey, deltaDays) {
+  const parts = dateKey.split('-').map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2] + deltaDays);
+  return toLocalDateKey(d);
+}
+
+function calculateConsecutiveStreak(dateKeySet) {
+  if (!dateKeySet || dateKeySet.size === 0) return 0;
+  const today = getTodayKey();
+  const yesterday = shiftDateKey(today, -1);
+  let cursor = dateKeySet.has(today) ? today : (dateKeySet.has(yesterday) ? yesterday : null);
+  if (!cursor) return 0;
+  let streak = 0;
+  while (dateKeySet.has(cursor)) {
+    streak++;
+    cursor = shiftDateKey(cursor, -1);
+  }
+  return streak;
+}
+
+function matchHistoryChild(item, child) {
+  if (!item || !child) return false;
+  if (item.anakId && child.id && Number(item.anakId) === Number(child.id)) return true;
+  const cName = (child.name || '').trim().toLowerCase();
+  const iChild = (item.childName || '').trim().toLowerCase();
+  if (iChild && cName && iChild === cName) return true;
+  if (item.name && cName && item.name.toLowerCase().includes(cName)) return true;
+  return false;
+}
+
+function hasCompletedToday(role, child) {
+  const today = getTodayKey();
+  return historyStore.some(item =>
+    item.role === role &&
+    item.dateKey === today &&
+    matchHistoryChild(item, child)
+  );
+}
+
+function getChildKidStreak(child) {
+  const dates = new Set();
+  historyStore.forEach(item => {
+    if (item.role === 'kid' && item.dateKey && matchHistoryChild(item, child)) {
+      dates.add(item.dateKey);
+    }
+  });
+  return calculateConsecutiveStreak(dates);
+}
+
+function getFamilyKidStreakSummary() {
+  if (!currentUser || !currentUser.children) {
+    return { bestStreak: 0, doneTodayCount: 0, eligibleCount: 0 };
+  }
+  const eligible = currentUser.children.filter(c => c.age > 5);
+  let bestStreak = 0;
+  let doneTodayCount = 0;
+  eligible.forEach(c => {
+    const st = getChildKidStreak(c);
+    if (st > bestStreak) bestStreak = st;
+    if (hasCompletedToday('kid', c)) doneTodayCount++;
+  });
+  return { bestStreak, doneTodayCount, eligibleCount: eligible.length };
+}
+
+function getParentStreakSummary() {
+  const dates = new Set();
+  historyStore.forEach(item => {
+    if (item.role === 'parent' && item.dateKey) {
+      dates.add(item.dateKey);
+    }
+  });
+  const streak = calculateConsecutiveStreak(dates);
+  const children = (currentUser && currentUser.children) || [];
+  let doneTodayCount = 0;
+  children.forEach(c => {
+    if (hasCompletedToday('parent', c)) doneTodayCount++;
+  });
+  return { streak, doneTodayCount, totalChildren: children.length };
+}
+
+function getNextMilestone(streak) {
+  for (let i = 0; i < STREAK_MILESTONES.length; i++) {
+    if (streak < STREAK_MILESTONES[i].days) return STREAK_MILESTONES[i];
+  }
+  return STREAK_MILESTONES[STREAK_MILESTONES.length - 1];
+}
+
+function getEarnedMilestone(streak) {
+  let earned = null;
+  STREAK_MILESTONES.forEach(m => {
+    if (streak >= m.days) earned = m;
+  });
+  return earned;
+}
+
+/* ==============================================================
+   AUDIO SYNTHESIZER, SPEECH & TOAST
+   ============================================================== */
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioCtx = new AudioContextClass();
+  }
+  return audioCtx;
+}
+
+function playAudio(type) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const now = ctx.currentTime;
+
+    if (type === 'tap') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.setValueAtTime(580, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.008, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } else if (type === 'rocket') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(750, now + 1.1);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+      osc.start(now);
+      osc.stop(now + 1.1);
+    } else if (type === 'victory') {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.setValueAtTime(freq, now + (idx * 0.1));
+        gain.gain.setValueAtTime(0.08, now + (idx * 0.1));
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.1) + 0.25);
+        osc.start(now + (idx * 0.1));
+        osc.stop(now + (idx * 0.1) + 0.25);
+      });
+    }
+  } catch (err) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  playAudio('tap');
+  const btn = document.getElementById('soundToggle');
+  if (btn) btn.textContent = soundEnabled ? '🔊' : '🔇';
+  toast(soundEnabled ? 'Suara aktif 🔊' : 'Mode hening 🔇');
+}
+
+function togglePasswordVisibility() {
+  const input = document.getElementById('loginPassword');
+  if (!input) return;
+  input.type = (input.type === 'password') ? 'text' : 'password';
+}
+
+function speakText(text) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'id-ID';
+  utter.rate = 1.0;
+  window.speechSynthesis.speak(utter);
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ==============================================================
+   NAVIGASI LAYAR & FLOATING BOTTOM NAV
+   ============================================================== */
+const MAIN_TAB_SCREENS = ['screenHome', 'screenHistory', 'screenProfile'];
+
+function updateBottomNav(screenId) {
+  const navWrap = document.getElementById('floatingBottomNav');
+  if (!navWrap) return;
+  const isMainTab = Boolean(currentUser) && MAIN_TAB_SCREENS.includes(screenId);
+  navWrap.classList.toggle('show', isMainTab);
+
+  if (isMainTab) {
+    document.getElementById('navBtnHome')?.classList.toggle('active', screenId === 'screenHome');
+    document.getElementById('navBtnHistory')?.classList.toggle('active', screenId === 'screenHistory');
+    document.getElementById('navBtnProfile')?.classList.toggle('active', screenId === 'screenProfile');
+  }
+}
+
+function goScreen(screenId) {
+  playAudio('tap');
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.classList.add('active');
+    const phoneScreen = document.getElementById('phoneScreen');
+    if (phoneScreen) phoneScreen.scrollTo(0, 0);
+  }
+  updateBottomNav(screenId);
+}
+
+function openMainTab(screenId) {
+  if (!currentUser) {
+    goScreen('screenLogin');
+    return;
+  }
+  if (screenId === 'screenHome') {
+    refreshHomeDashboard();
+    goScreen('screenHome');
+  } else if (screenId === 'screenHistory') {
+    renderHistory(activeHistoryFilter);
+    goScreen('screenHistory');
+  } else if (screenId === 'screenProfile') {
+    openProfileScreen();
+  }
+}
+
+/* ==============================================================
+   DATABASE AKUN RESMI KOMUNITAS TUNAS (21 DATA PESERTA - FALLBACK)
+   ============================================================== */
+const MOCK_ACCOUNTS = {
+  'sari@tunas.id': {
+    email: 'sari@tunas.id',
+    password: 'password123',
+    role: 'parent',
+    name: 'Bunda Sari',
+    children: [
+      { name: 'Alif', age: 4, grade: 'Balita (Belum Sekolah)', category: 'A', label: 'Balita (0–5 th)' },
+      { name: 'Nala', age: 7, grade: 'Kelas 1 SD', category: 'B', label: 'Kategori B (SD)' },
+      { name: 'Raka', age: 10, grade: 'Kelas 4 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'agustinpresdir@gmail.com': {
+    email: 'agustinpresdir@gmail.com',
+    password: 'Tunas@Agustin01',
+    role: 'parent',
+    name: 'Bunda Agustin',
+    children: [
+      { name: 'Alhayyu Nabila Rasyid', age: 11, grade: 'Kelas 5 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'yeniriyanti680@gmail.com': {
+    email: 'yeniriyanti680@gmail.com',
+    password: 'Tunas@Yeni02',
+    role: 'parent',
+    name: 'Bunda Yeni',
+    children: [
+      { name: 'Ilona Tsabitha Purnawinata', age: 11, grade: 'Kelas 6 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'lianatari875@gmail.com': {
+    email: 'lianatari875@gmail.com',
+    password: 'Tunas@Liyana03',
+    role: 'parent',
+    name: 'Bunda Liyana',
+    children: [
+      { name: 'Faizal Ramadhan', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'vitaaldanita@gmail.com': {
+    email: 'vitaaldanita@gmail.com',
+    password: 'Tunas@Mifta04',
+    role: 'parent',
+    name: 'Bunda Mifta',
+    children: [
+      { name: 'Nadya Rubina Ayudyaningrum', age: 9, grade: 'Kelas 3 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'kantilsekar50@gmail.com': {
+    email: 'kantilsekar50@gmail.com',
+    password: 'Tunas@Novia05',
+    role: 'parent',
+    name: 'Bunda Novia',
+    children: [
+      { name: 'Hikari Az-Zahra Ramadhani', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'ekhailatuzalfa@gmail.com': {
+    email: 'ekhailatuzalfa@gmail.com',
+    password: 'Tunas@Solekhah06',
+    role: 'parent',
+    name: 'Bunda Solekhah',
+    children: [
+      { name: 'Askana Ailatuzalfa Hermawan', age: 12, grade: 'Kelas 6 SD', category: 'C', label: 'Remaja (12–15 th)' }
+    ]
+  },
+  'darajingga933@gmail.com': {
+    email: 'darajingga933@gmail.com',
+    password: 'Tunas@Dara07',
+    role: 'parent',
+    name: 'Bunda Dara',
+    children: [
+      { name: 'Aflah Dzikri Shakeel', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'melanynurwidiantymelany@gmail.com': {
+    email: 'melanynurwidiantymelany@gmail.com',
+    password: 'Tunas@Sumarti08',
+    role: 'parent',
+    name: 'Bunda Sumarti',
+    children: [
+      { name: 'Deva Nur Anindita', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'srir7073@gmail.com': {
+    email: 'srir7073@gmail.com',
+    password: 'Tunas@Sri09',
+    role: 'parent',
+    name: 'Bunda Sri',
+    children: [
+      { name: 'Alvarendra Rahandy Supraba', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'karsihasih1279@gmail.com': {
+    email: 'karsihasih1279@gmail.com',
+    password: 'Tunas@Karsih10',
+    role: 'parent',
+    name: 'Bunda Karsih',
+    children: [
+      { name: 'Adara', age: 11, grade: 'Kelas 5 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'kintanintan12@gmail.com': {
+    email: 'kintanintan12@gmail.com',
+    password: 'Tunas@Tenti11',
+    role: 'parent',
+    name: 'Bunda Tenti',
+    children: [
+      { name: 'Ervina', age: 9, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'ismadwisuryani09@gmail.com': {
+    email: 'ismadwisuryani09@gmail.com',
+    password: 'Tunas@Isma12',
+    role: 'parent',
+    name: 'Bunda Isma',
+    children: [
+      { name: 'Aan Kurniawan', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'chikarein200@gmail.com': {
+    email: 'chikarein200@gmail.com',
+    password: 'Tunas@Ria13',
+    role: 'parent',
+    name: 'Bunda Ria',
+    children: [
+      { name: 'Ubay Faris Arkhan', age: 11, grade: 'Kelas 5 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'srihartinimarifah55@gmail.com': {
+    email: 'srihartinimarifah55@gmail.com',
+    password: 'Tunas@Hartini14',
+    role: 'parent',
+    name: 'Bunda Hartini',
+    children: [
+      { name: 'M. Rafqi Alfarezi', age: 7, grade: 'Kelas 1 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'waraangelina405@gmail.com': {
+    email: 'waraangelina405@gmail.com',
+    password: 'Tunas@Wara15',
+    role: 'parent',
+    name: 'Bunda Wara',
+    children: [
+      { name: 'Hanan Amzar Fairus', age: 12, grade: 'Kelas 6 SD', category: 'C', label: 'Remaja (12–15 th)' }
+    ]
+  },
+  'aicah2210@gmail.com': {
+    email: 'aicah2210@gmail.com',
+    password: 'Tunas@Eni16',
+    role: 'parent',
+    name: 'Bunda Eni',
+    children: [
+      { name: 'Muhamad Ibnu Sabil', age: 8, grade: 'Kelas 2 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'bupartini35@gmail.com': {
+    email: 'bupartini35@gmail.com',
+    password: 'Tunas@Partini17',
+    role: 'parent',
+    name: 'Bunda Partini',
+    children: [
+      { name: 'Hanif Rizkullah', age: 11, grade: 'Kelas 4 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'ikbaltiga319@gmail.com': {
+    email: 'ikbaltiga319@gmail.com',
+    password: 'Tunas@Sariti18',
+    role: 'parent',
+    name: 'Bunda Sariti',
+    children: [
+      { name: 'Iqbal Arya Fardana', age: 9, grade: 'Kelas 3 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'amalia.anita.h@mail.ugm.ac.id': {
+    email: 'amalia.anita.h@mail.ugm.ac.id',
+    password: 'Tunas@Amalia19',
+    role: 'parent',
+    name: 'Bunda Amalia',
+    children: [
+      { name: 'Ghaida Sherin Hanifah', age: 7, grade: 'Kelas 1 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'hlovieliana@gmail.com': {
+    email: 'hlovieliana@gmail.com',
+    password: 'Tunas@Hana20',
+    role: 'parent',
+    name: 'Bunda Hana',
+    children: [
+      { name: 'Lidia Axella', age: 9, grade: 'Kelas 3 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  },
+  'azaleakhanzaazzahra@gmail.com': {
+    email: 'azaleakhanzaazzahra@gmail.com',
+    password: 'Tunas@Halimah21',
+    role: 'parent',
+    name: 'Bunda Halimah',
+    children: [
+      { name: 'Azalea Khanza Azzahra', age: 11, grade: 'Kelas 5 SD', category: 'B', label: 'Kategori B (SD)' }
+    ]
+  }
+};
+
+/* ==============================================================
+   DATA PERTANYAAN 4 KATEGORI (A, B, C, D) – SUBSTANSI ILMIAH UTUH
+   ============================================================== */
+const QUESTION_BANK = {
+  A: {
+    key: 'A',
+    title: 'Kategori A: Skrining Balita (Usia 0–5 Tahun)',
+    subtitle: 'Audit Tumbuh Kembang & Pedoman WHO/IDAI untuk Balita',
+    target: 'parent',
+    minAge: 0,
+    maxAge: 5,
+    maxScore: 13,
+    axesLabels: ['Batas Waktu (WHO)', 'Kontak Mata', 'Bicara & Kata', 'Regulasi Emosi'],
+    questions: [
+      {
+        zone: 'Batas Waktu Layar (WHO)',
+        qShort: 'Rata-rata total waktu harian anak menggunakan gawai (HP, tablet, TV)?',
+        qSpeech: 'Berapa rata-rata total waktu harian anak Anda menggunakan gawai seperti handphone, tablet, atau televisi?',
+        maxVal: 4,
+        opts: [
+          { ico: '🟢', txt: '0 jam (Sama sekali tidak pernah)', val: 4 },
+          { ico: '🟡', txt: 'Kurang dari 1 jam per hari', val: 3 },
+          { ico: '🟠', txt: '1 sampai 2 jam per hari', val: 2 },
+          { ico: '🔴', txt: 'Lebih dari 2 jam per hari', val: 1 }
+        ]
+      },
+      {
+        zone: 'Interaksi & Kontak Mata',
+        qShort: 'Apakah anak kurang merespons atau lambat menoleh saat dipanggil karena layar?',
+        qSpeech: 'Apakah anak tampak kurang merespons, mengabaikan, atau lambat menoleh saat dipanggil namanya karena terlalu asyik menatap layar gawai?',
+        maxVal: 3,
+        opts: [
+          { ico: '✨', txt: 'Tidak pernah / Jarang (Langsung merespons hangat)', val: 3 },
+          { ico: '👀', txt: 'Kadang-kadang perlu dipanggil berulang kali', val: 2 },
+          { ico: '⚠️', txt: 'Sering / Hampir selalu mengabaikan panggilan', val: 1 }
+        ]
+      },
+      {
+        zone: 'Perkembangan Bicara (Speech Delay)',
+        qShort: 'Apakah ada hambatan pada kemampuan bicara dan kosakata dibandingkan anak usianya?',
+        qSpeech: 'Apakah Anda melihat adanya hambatan atau keterlambatan pada kemampuan bicara dan kosakata anak dibandingkan anak seusianya?',
+        maxVal: 3,
+        opts: [
+          { ico: '💬', txt: 'Tidak ada hambatan (Bicara aktif & lancar sesuai usia)', val: 3 },
+          { ico: '🗣️', txt: 'Sedikit terlambat merangkai kata atau minim kosakata', val: 2 },
+          { ico: '🚨', txt: 'Cukup mengkhawatirkan / Belum lancar bicara sesuai usia', val: 1 }
+        ]
+      },
+      {
+        zone: 'Regulasi Emosi (Tantrum Digital)',
+        qShort: 'Apakah anak menunjukkan reaksi ekstrem (menangis histeris) saat gawai diambil?',
+        qSpeech: 'Apakah anak menunjukkan reaksi emosional ekstrem seperti menangis histeris, mengamuk, atau membanting barang ketika gawai diambil atau dimatikan?',
+        maxVal: 3,
+        opts: [
+          { ico: '🌿', txt: 'Tidak pernah (Tenang dan mudah dialihkan ke mainan lain)', val: 3 },
+          { ico: '😐', txt: 'Kadang-kadang merengek sebentar lalu kembali tenang', val: 2 },
+          { ico: '💥', txt: 'Sering / Selalu tantrum histeris dan membanting barang', val: 1 }
+        ]
+      }
+    ]
+  },
+  B: {
+    key: 'B',
+    title: 'Kategori B: Petualangan Layar Cilik (Usia 6–11 Tahun)',
+    subtitle: 'Misi Ksatria Layar Bijak untuk Teman-teman SD',
+    target: 'kid',
+    minAge: 6,
+    maxAge: 11,
+    maxScore: 12,
+    axesLabels: ['Kontrol Waktu', 'Respon Emosi', 'Fokus Belajar', 'Aktivitas Fisik'],
+    questions: [
+      {
+        zone: 'Kehilangan Kontrol Waktu',
+        qShort: 'Apakah kamu merasa sulit untuk berhenti main HP saat disuruh orang tua?',
+        qSpeech: 'Apakah kamu merasa sulit untuk berhenti bermain game atau menonton video di handphone meskipun orang tuamu sudah menyuruh berhenti?',
+        maxVal: 3,
+        opts: [
+          { ico: '⭐', txt: 'Tidak, aku mudah berhenti saat disuruh', val: 3 },
+          { ico: '⏳', txt: 'Agak sulit, biasanya minta tambahan 5 menit', val: 2 },
+          { ico: '🙈', txt: 'Sangat sulit, sering sembunyi-sembunyi main terus', val: 1 }
+        ]
+      },
+      {
+        zone: 'Perasaan Saat Lepas Gawai',
+        qShort: 'Bagaimana perasaanmu kalau sedang tidak boleh pegang HP atau kuota habis?',
+        qSpeech: 'Bagaimana perasaanmu kalau sedang tidak boleh memegang handphone atau kuota internet habis?',
+        maxVal: 3,
+        opts: [
+          { ico: '🎨', txt: 'Biasa saja, aku bisa main mainan lain yang seru', val: 3 },
+          { ico: '🥱', txt: 'Sedikit bosan dan bingung mau ngapain', val: 2 },
+          { ico: '😠', txt: 'Sangat kesal, marah, atau gelisah seharian', val: 1 }
+        ]
+      },
+      {
+        zone: 'Fokus Belajar di Rumah',
+        qShort: 'Saat sedang mengerjakan PR atau belajar, apakah kamu sering melirik HP?',
+        qSpeech: 'Saat sedang mengerjakan tugas PR atau belajar di rumah, apakah kamu sering terganggu untuk melirik atau membuka game dan medsos di handphone?',
+        maxVal: 3,
+        opts: [
+          { ico: '📚', txt: 'Tidak pernah, selesaikan PR dulu sampai tuntas', val: 3 },
+          { ico: '🔍', txt: 'Kadang-kadang melirik jika ada notifikasi bunyi', val: 2 },
+          { ico: '🎮', txt: 'Sering sekali sampai PR tertunda dan nilaiku turun', val: 1 }
+        ]
+      },
+      {
+        zone: 'Aktivitas Fisik Luar Ruang',
+        qShort: 'Apakah kamu lebih suka main HP seharian daripada main di luar bareng teman?',
+        qSpeech: 'Apakah kamu lebih memilih bermain handphone seharian di dalam rumah daripada bermain di luar bersama teman-teman?',
+        maxVal: 3,
+        opts: [
+          { ico: '🚴', txt: 'Tidak, aku jauh lebih suka bermain di luar bersama teman', val: 3 },
+          { ico: '⚖️', txt: 'Imbang antara main di luar dan main handphone', val: 2 },
+          { ico: '🛋️', txt: 'Ya, aku lebih suka di dalam rumah seharian main handphone', val: 1 }
+        ]
+      }
+    ]
+  },
+  C: {
+    key: 'C',
+    title: 'Kategori C: Refleksi Digital Remaja (Usia 12–15 Tahun)',
+    subtitle: 'Kesehatan Mental Siber, Pola Tidur & Koping Remaja SMP',
+    target: 'kid',
+    minAge: 12,
+    maxAge: 15,
+    maxScore: 12,
+    axesLabels: ['Kemandirian FOMO', 'Pola Tidur Malam', 'Koping Sehat', 'Resiliensi Siber'],
+    questions: [
+      {
+        zone: 'Adiksi & Dorongan Cemas (FOMO)',
+        qShort: 'Apakah Anda merasa cemas atau dorongan kuat untuk mengecek ponsel terus?',
+        qSpeech: 'Apakah Anda merasa cemas, gelisah, atau dorongan yang sangat kuat untuk mengecek ponsel secara terus-menerus?',
+        maxVal: 3,
+        opts: [
+          { ico: '🛡️', txt: 'Tidak pernah (Ponsel dapat dikesampingkan dengan tenang)', val: 3 },
+          { ico: '📱', txt: 'Kadang-kadang merasa penasaran ada notifikasi pesan baru', val: 2 },
+          { ico: '⚡', txt: 'Sering / Merasa gelisah dan ada yang hilang jika tidak dicek', val: 1 }
+        ]
+      },
+      {
+        zone: 'Gangguan Pola Tidur Larut Malam',
+        qShort: 'Apakah Anda sering scrolling gawai hingga larut malam di kasur?',
+        qSpeech: 'Apakah Anda sering menggunakan gawai hingga larut malam di atas tempat tidur sehingga waktu tidur berkurang drastis?',
+        maxVal: 3,
+        opts: [
+          { ico: '🌙', txt: 'Tidak pernah (Ponsel diletakkan jauh sebelum jam tidur)', val: 3 },
+          { ico: '⏰', txt: 'Sering kali keasyikan scrolling hingga lewat tengah malam', val: 2 },
+          { ico: '🥱', txt: 'Hampir setiap malam sampai menjelang subuh sehingga sangat lelah', val: 1 }
+        ]
+      },
+      {
+        zone: 'Pelarian Emosional (Escapism)',
+        qShort: 'Apakah Anda menggunakan medsos/game untuk melarikan diri saat stres?',
+        qSpeech: 'Apakah Anda menggunakan media sosial atau gawai sebagai cara untuk melarikan diri saat merasa stres, sedih, atau punya masalah?',
+        maxVal: 3,
+        opts: [
+          { ico: '🌱', txt: 'Jarang / Tidak (Bercerita ke teman/keluarga atau hobi nyata)', val: 3 },
+          { ico: '🎧', txt: 'Kadang-kadang untuk mengalihkan pikiran sesaat', val: 2 },
+          { ico: '🔒', txt: 'Sering kali mengurung diri bersama ponsel untuk lari dari kenyataan', val: 1 }
+        ]
+      },
+      {
+        zone: 'Dampak Sosial Dunia Maya (Cyber Pressure)',
+        qShort: 'Apakah interaksi medsos/game online sering membuat Anda cemas atau minder?',
+        qSpeech: 'Apakah interaksi di media sosial atau game online sering membuat Anda merasa tertekan, cemas, atau kurang percaya diri?',
+        maxVal: 3,
+        opts: [
+          { ico: '✨', txt: 'Tidak pernah (Bisa memilah konten dan tetap percaya diri)', val: 3 },
+          { ico: '💬', txt: 'Pernah beberapa kali membandingkan diri dengan orang lain', val: 2 },
+          { ico: '🌧️', txt: 'Sering merasa minder, cemas, atau tertekan karena medsos', val: 1 }
+        ]
+      }
+    ]
+  },
+  D: {
+    key: 'D',
+    title: 'Kategori D: Audit Pendampingan Orang Tua (Usia 6–15 Tahun)',
+    subtitle: 'Observasi Harmoni Digital Keluarga, Prestasi & Kesehatan Anak',
+    target: 'parent',
+    minAge: 6,
+    maxAge: 15,
+    maxScore: 12,
+    axesLabels: ['Harmoni Aturan', 'Kesehatan Fisik', 'Fokus Prestasi', 'Interaksi Sosial'],
+    questions: [
+      {
+        zone: 'Konflik Aturan Gawai di Rumah',
+        qShort: 'Seberapa sering terjadi perdebatan berkaitan dengan aturan pembatasan gawai?',
+        qSpeech: 'Seberapa sering terjadi perdebatan atau pertengkaran antara Anda dan anak berkaitan dengan aturan pembatasan waktu penggunaan gawai?',
+        maxVal: 3,
+        opts: [
+          { ico: '🤝', txt: 'Tidak pernah / Aturan keluarga berjalan baik dan dipatuhi', val: 3 },
+          { ico: '🗣️', txt: 'Kadang-kadang terjadi perdebatan kecil saat ditegur', val: 2 },
+          { ico: '⚡', txt: 'Sering terjadi pertengkaran sengit hampir setiap hari', val: 1 }
+        ]
+      },
+      {
+        zone: 'Gangguan Tidur & Kesehatan Fisik Anak',
+        qShort: 'Apakah anak mengalami masalah tidur, mata lelah, atau pusing akibat gawai?',
+        qSpeech: 'Apakah anak mengalami masalah tidur, seperti tidur kemalaman, susah dibangunkan di pagi hari, atau mengeluh mata lelah dan sakit kepala akibat gawai?',
+        maxVal: 3,
+        opts: [
+          { ico: '🛌', txt: 'Tidak ada masalah (Tidur cukup 8-9 jam, pagi bangun segar)', val: 3 },
+          { ico: '🥱', txt: 'Kadang-kadang terlihat lelah atau mata sedikit merah', val: 2 },
+          { ico: '🚨', txt: 'Sering mengalami gangguan tidur, mata lelah, dan lesu di sekolah', val: 1 }
+        ]
+      },
+      {
+        zone: 'Penurunan Prestasi & Konsentrasi Belajar',
+        qShort: 'Apakah ada penurunan rentang perhatian, nilai belajar, atau minat membaca buku?',
+        qSpeech: 'Apakah Anda melihat adanya penurunan rentang perhatian anak, penurunan nilai dan fokus belajar, atau berkurangnya minat membaca buku?',
+        maxVal: 3,
+        opts: [
+          { ico: '📖', txt: 'Tidak ada penurunan (Fokus belajar baik dan tugas sekolah tuntas)', val: 3 },
+          { ico: '📉', txt: 'Sedikit menurun, tugas sekolah kadang diselesaikan terburu-buru', val: 2 },
+          { ico: '⚠️', txt: 'Menurun drastis dibandingkan sebelumnya akibat asyik gawai', val: 1 }
+        ]
+      },
+      {
+        zone: 'Penarikan Diri dari Interaksi Sosial',
+        qShort: 'Apakah anak menjadi lebih tertutup dan menarik diri dari aktivitas sosial?',
+        qSpeech: 'Apakah anak menjadi lebih tertutup, jarang mengobrol dengan anggota keluarga, dan menarik diri dari aktivitas sosial di dunia nyata?',
+        maxVal: 3,
+        opts: [
+          { ico: '🏡', txt: 'Tidak, anak tetap aktif bergaul dan bercengkerama dengan keluarga', val: 3 },
+          { ico: '🤐', txt: 'Sedikit lebih pendiam dan lebih banyak berdiam di kamar', val: 2 },
+          { ico: '🚪', txt: 'Ya, sangat menarik diri dan terisolasi dalam dunia digital', val: 1 }
+        ]
+      }
+    ]
+  }
+};
+
+/* ==============================================================
+   STATE MANAJEMEN
+   ============================================================== */
+let currentUser = null;
+let streakCardMode = 'kid';
+let activeHistoryFilter = 'all';
+let isSavingResult = false;
+
+let activeKidCategory = 'B';
+let currentActiveKid = null;
+let kidAnswers = [];
+let curKidIdx = 0;
+
+let activeParentCategory = 'D';
+let currentParentKid = null;
+let parentAnswers = [];
+let curParentIdx = 0;
+
+let introTimer = null;
+let lastCalculatedScore = 0;
+let historyStore = [];
+
+/* ==============================================================
+   OTENTIKASI (SUPABASE CLOUD -> XAMPP -> FALLBACK LOKAL)
+   ============================================================== */
+function showLoginError(msg) {
+  const errBox = document.getElementById('loginErrorBox');
+  if (!errBox) return;
+  if (msg) {
+    errBox.textContent = '⚠️ ' + msg;
+    errBox.style.display = 'block';
+  } else {
+    errBox.style.display = 'none';
+    errBox.textContent = '';
+  }
+}
+
+async function handleLoginSubmit() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPassword').value.trim();
+
+  showLoginError('');
+  if (!email) {
+    showLoginError('Masukkan alamat email terlebih dahulu.');
+    return;
+  }
+  if (!pass) {
+    showLoginError('Masukkan kata sandi terlebih dahulu.');
+    return;
+  }
+
+  playAudio('tap');
+  const btn = document.getElementById('btnLoginSubmit');
+  if (btn) btn.disabled = true;
+
+  try {
+    // 1. PRIORITAS UTAMA: SUPABASE CLOUD
+    if (isSupabaseConfigured()) {
+      try {
+        const baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+        const url = `${baseUrl}/rest/v1/orang_tua?email=ilike.${encodeURIComponent(email)}&select=id,email,password_hash,nama_lengkap_ibu,role,anak(id,nama_anak,umur_tahun,umur_keterangan,kelas_sd,kategori_kuis_anak,streak_kuis,skor_terbaik)`;
+        const res = await fetch(url, { headers: getSupabaseHeaders() });
+        if (res.ok) {
+          const rows = await res.json();
+          if (!Array.isArray(rows) || rows.length === 0) {
+            showLoginError('Email belum terdaftar. Hubungi Admin jika butuh bantuan.');
+            return;
+          }
+          const parent = rows[0];
+          if (parent.password_hash !== pass) {
+            showLoginError('Kata sandi salah. Klik Hubungi Admin jika lupa sandi.');
+            return;
+          }
+          const children = (parent.anak || []).map(c => {
+            const cat = (c.kategori_kuis_anak || 'B').trim();
+            const label = (cat === 'A') ? 'Balita (0–5 th)' : ((cat === 'B') ? 'Kategori B (SD)' : 'Kategori C (12–15 th)');
+            return {
+              id: c.id,
+              name: c.nama_anak,
+              age: Number(c.umur_tahun),
+              ageDetail: c.umur_keterangan,
+              grade: c.kelas_sd,
+              category: cat,
+              label: label,
+              streak: Number(c.streak_kuis || 0),
+              bestScore: Number(c.skor_terbaik || 0)
+            };
+          });
+          const supAcc = {
+            id: parent.id,
+            email: parent.email.toLowerCase(),
+            password: parent.password_hash,
+            role: parent.role || 'parent',
+            name: 'Ibu ' + parent.nama_lengkap_ibu,
+            children: children
+          };
+          currentUser = supAcc;
+          MOCK_ACCOUNTS[email] = supAcc;
+        }
+      } catch (err) {
+        console.warn('Gagal menghubungi Supabase, beralih ke fallback:', err);
+      }
+    }
+
+    // 2. FALLBACK XAMPP
+    if ((!currentUser || currentUser.email !== email) && window.location.protocol !== 'file:' && !isSupabaseConfigured()) {
+      try {
+        const res = await fetch('api.php?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: pass })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'ok') {
+          showLoginError(data.message || 'Email atau kata sandi salah.');
+          return;
+        }
+        currentUser = data.account;
+        MOCK_ACCOUNTS[email] = data.account;
+      } catch (err) {}
+    }
+
+    // 3. FALLBACK LOKAL
+    if (!currentUser || currentUser.email !== email) {
+      const acc = MOCK_ACCOUNTS[email];
+      if (!acc) {
+        showLoginError('Email belum terdaftar di Komunitas TUNAS.');
+        return;
+      }
+      if (acc.password !== pass) {
+        showLoginError('Kata sandi salah. Klik Hubungi Admin jika lupa sandi.');
+        return;
+      }
+      currentUser = acc;
+    }
+
+    await applyRoleToHomeScreen();
+    toast(`Selamat datang, ${shortName(currentUser.name)}!`);
+    goScreen('screenHome');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function handleLogout() {
+  playAudio('tap');
+  if (confirm('Keluar dari akun TUNAS PLAY?')) {
+    currentUser = null;
+    historyStore = [];
+    document.getElementById('loginPassword').value = '';
+    showLoginError('');
+    goScreen('screenLogin');
+    toast('Berhasil keluar akun');
+  }
+}
+
+function shortName(fullName) {
+  if (!fullName) return 'Bunda';
+  const cleaned = fullName.replace(/^Ibu\s+/i, '').trim();
+  const first = cleaned.split(/\s+/)[0] || cleaned;
+  return 'Bunda ' + first;
+}
+
+/* ==============================================================
+   BERANDA & KARTU STREAK / ABSENSI HARIAN
+   ============================================================== */
+async function applyRoleToHomeScreen() {
+  if (!currentUser) return;
+  const welcomeTitle = document.getElementById('homeWelcomeTitle');
+  if (welcomeTitle) welcomeTitle.textContent = `Hai, ${shortName(currentUser.name)}!`;
+  refreshHomeDashboard();
+  await loadUserHistory(currentUser.email);
+  refreshHomeDashboard();
+}
+
+function switchStreakCardMode(mode) {
+  playAudio('tap');
+  streakCardMode = mode;
+  document.getElementById('tabStreakKid')?.classList.toggle('active', mode === 'kid');
+  document.getElementById('tabStreakParent')?.classList.toggle('active', mode === 'parent');
+  refreshHomeDashboard();
+}
+
+function refreshHomeDashboard() {
+  if (!currentUser) return;
+  const kidSum = getFamilyKidStreakSummary();
+  const parentSum = getParentStreakSummary();
+
+  // Header status singkat
+  const headerProg = document.getElementById('homeHeaderProgress');
+  if (headerProg) {
+    const totalDone = kidSum.doneTodayCount + parentSum.doneTodayCount;
+    const totalTarget = kidSum.eligibleCount + parentSum.totalChildren;
+    headerProg.textContent = totalTarget > 0
+      ? `Hari ini ${totalDone}/${totalTarget} selesai`
+      : 'Absensi harian siap';
+  }
+
+  // Kartu Streak utama (switch antara Anak vs Bunda)
+  const isKidMode = (streakCardMode === 'kid');
+  const activeStreak = isKidMode ? kidSum.bestStreak : parentSum.streak;
+  const nextMs = getNextMilestone(activeStreak);
+  const titleEl = document.getElementById('streakCardTitle');
+  const subEl = document.getElementById('streakCardSub');
+  const fillEl = document.getElementById('streakProgressFill');
+
+  if (titleEl) {
+    titleEl.textContent = activeStreak > 0 ? `🔥 Streak ${activeStreak} Hari` : 'Mulai Hari ke-1';
+  }
+  if (subEl) {
+    const msName = isKidMode ? nextMs.kidTitle : nextMs.parentTitle;
+    const sisa = Math.max(0, nextMs.days - activeStreak);
+    subEl.textContent = sisa > 0
+      ? `${sisa} hari lagi → ${nextMs.icon} ${msName}`
+      : `Semua lencana ${isKidMode ? 'Anak' : 'Bunda'} tercapai! 🎉`;
+  }
+  if (fillEl) {
+    const pct = Math.min(100, Math.max(10, Math.round((activeStreak / nextMs.days) * 100)));
+    fillEl.style.width = pct + '%';
+  }
+
+  // Chip Absensi Hari Ini (Anak & Bunda)
+  const attKid = document.getElementById('attChipKid');
+  const attValKid = document.getElementById('attValKid');
+  const attParent = document.getElementById('attChipParent');
+  const attValParent = document.getElementById('attValParent');
+
+  const kidAllDone = kidSum.eligibleCount > 0 && kidSum.doneTodayCount >= kidSum.eligibleCount;
+  const parentAllDone = parentSum.totalChildren > 0 && parentSum.doneTodayCount >= parentSum.totalChildren;
+
+  if (attValKid) {
+    attValKid.textContent = kidSum.eligibleCount === 0
+      ? 'Balita'
+      : (kidAllDone ? 'Selesai ✓' : `${kidSum.doneTodayCount}/${kidSum.eligibleCount}`);
+  }
+  if (attKid) attKid.classList.toggle('done', kidAllDone);
+
+  if (attValParent) {
+    attValParent.textContent = parentAllDone
+      ? 'Selesai ✓'
+      : `${parentSum.doneTodayCount}/${parentSum.totalChildren}`;
+  }
+  if (attParent) attParent.classList.toggle('done', parentAllDone);
+
+  // Pill Status pada 2 Kartu Fitur Beranda
+  const kidPill = document.getElementById('homeKidStatusPill');
+  if (kidPill) {
+    if (kidSum.eligibleCount === 0) {
+      kidPill.className = 'pill-tag tag-warn';
+      kidPill.textContent = 'Jalur Bunda (Balita)';
+    } else if (kidAllDone) {
+      kidPill.className = 'pill-tag tag-ok';
+      kidPill.textContent = 'Selesai Hari Ini ✓';
+    } else {
+      kidPill.className = 'pill-tag tag-navy';
+      kidPill.textContent = kidSum.eligibleCount > 1
+        ? `${kidSum.doneTodayCount}/${kidSum.eligibleCount} Anak`
+        : 'Siap • 1x/hari';
+    }
+  }
+
+  const parentPill = document.getElementById('homeParentStatusPill');
+  if (parentPill) {
+    if (parentAllDone) {
+      parentPill.className = 'pill-tag tag-ok';
+      parentPill.textContent = 'Selesai Hari Ini ✓';
+    } else {
+      parentPill.className = 'pill-tag tag-navy';
+      parentPill.textContent = parentSum.totalChildren > 1
+        ? `${parentSum.doneTodayCount}/${parentSum.totalChildren} Anak`
+        : 'Siap • 1x/anak';
+    }
+  }
+}
+
+/* ==============================================================
+   PROFIL & ETALASE LENCANA STREAK
+   ============================================================== */
+const CHILD_ANIMAL_AVATARS = [
+  'assets/avatar-bear-3d.jpg',
+  'assets/avatar-fox-3d.jpg',
+  'assets/avatar-frog-3d.jpg'
+];
+
+function getChildAvatarSrc(child, idx = 0) {
+  const seed = (child && child.id) ? Number(child.id) : (idx || 0);
+  return CHILD_ANIMAL_AVATARS[Math.abs(seed) % CHILD_ANIMAL_AVATARS.length];
+}
+
+function openProfileScreen() {
+  if (!currentUser) {
+    goScreen('screenLogin');
+    return;
+  }
+  document.getElementById('profParentName').textContent = currentUser.name;
+  document.getElementById('profParentEmail').textContent = currentUser.email;
+  document.getElementById('profParentChildCount').textContent = `${currentUser.children.length} Anak`;
+
+  const list = document.getElementById('profParentChildrenList');
+  if (list) {
+    list.innerHTML = '';
+    currentUser.children.forEach((c, idx) => {
+      const kStreak = getChildKidStreak(c);
+      const card = document.createElement('div');
+      card.className = 'child-profile-card';
+      card.innerHTML = `
+        <div class="picker-left">
+          <div class="picker-ava"><img src="${getChildAvatarSrc(c, idx)}" alt="Karakter ${c.name}"></div>
+          <div>
+            <div class="picker-name">${c.name}</div>
+            <div class="picker-sub">${c.ageDetail || (c.age + ' Th')} • ${c.grade || '-'}</div>
+            <div style="display:flex;gap:6px;margin-top:5px;">
+              <span class="pill-tag tag-peach">🔥 ${kStreak} Hari</span>
+              ${c.bestScore ? `<span class="pill-tag tag-ok">⭐ ${c.bestScore}%</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <span class="pill-tag ${c.age <= 5 ? 'tag-warn' : 'tag-purple'}">${c.age <= 5 ? 'Balita' : (c.age <= 11 ? 'SD' : 'SMP')}</span>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  renderProfileBadges('kid');
+  goScreen('screenProfile');
+}
+
+function renderProfileBadges(mode) {
+  const isKid = (mode === 'kid');
+  const tabK = document.getElementById('profBadgeTabKid');
+  const tabP = document.getElementById('profBadgeTabParent');
+  if (tabK && tabP) {
+    tabK.classList.toggle('active', isKid);
+    tabP.classList.toggle('active', !isKid);
+    tabK.style.background = isKid ? 'var(--navy)' : 'transparent';
+    tabK.style.color = isKid ? '#fff' : 'var(--mut)';
+    tabP.style.background = !isKid ? 'var(--navy)' : 'transparent';
+    tabP.style.color = !isKid ? '#fff' : 'var(--mut)';
+  }
+
+  const streak = isKid ? getFamilyKidStreakSummary().bestStreak : getParentStreakSummary().streak;
+  const summary = document.getElementById('profBadgeSummary');
+  if (summary) {
+    summary.textContent = isKid
+      ? `Streak aktif anak: ${streak} hari berturut.`
+      : `Streak aktif Bunda: ${streak} hari berturut.`;
+  }
+
+  const grid = document.getElementById('profileBadgesGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  STREAK_MILESTONES.forEach(m => {
+    const unlocked = streak >= m.days;
+    const tile = document.createElement('div');
+    tile.className = 'milestone-tile ' + (unlocked ? 'unlocked' : 'locked');
+    tile.innerHTML = `
+      <div class="ms-ico">${unlocked ? m.icon : '🔒'}</div>
+      <div class="ms-days">${m.days} Hari</div>
+      <div class="ms-name">${isKid ? m.kidTitle : m.parentTitle}</div>
+    `;
+    grid.appendChild(tile);
+  });
+}
+
+/* ==============================================================
+   FLOW PILIH ANANDA (DENGAN KUNCI ABSENSI 1X/HARI PER ANAK)
+   ============================================================== */
+function chooseRoleStart(role) {
+  playAudio('tap');
+  renderKidSelectors();
+  if (role === 'kid') {
+    goScreen('screenKidSelect');
+  } else {
+    goScreen('screenParentSelectChild');
+  }
+}
+
+function renderKidSelectors() {
+  if (!currentUser || !currentUser.children) return;
+  const kidGrid = document.getElementById('kidProfileGrid');
+  const parentGrid = document.getElementById('parentKidProfileGrid');
+
+  if (kidGrid) {
+    kidGrid.innerHTML = '';
+    currentUser.children.forEach((c, idx) => {
+      const doneToday = hasCompletedToday('kid', c);
+      const streak = getChildKidStreak(c);
+      const card = document.createElement('div');
+      card.className = 'picker-card' + (doneToday ? ' done-today' : '') + (idx === 0 ? ' selected' : '');
+      const statusBadge = c.age <= 5
+        ? `<span class="pill-tag tag-warn">Balita</span>`
+        : (doneToday
+            ? `<span class="pill-tag tag-ok">Selesai ✓</span>`
+            : `<span class="pill-tag tag-peach">Siap</span>`);
+      card.innerHTML = `
+        <div class="picker-left">
+          <div class="picker-ava"><img src="${getChildAvatarSrc(c, idx)}" alt="Karakter ${c.name}"></div>
+          <div>
+            <div class="picker-name">${c.name}</div>
+            <div class="picker-sub">${c.age} th • ${c.grade || '-'} • 🔥 ${streak} hr</div>
+          </div>
+        </div>
+        ${statusBadge}
+      `;
+      card.onclick = () => pickKid(c, card);
+      kidGrid.appendChild(card);
+    });
+    if (currentUser.children.length > 0) {
+      // Pilih anak pertama yang belum selesai & bukan balita jika ada
+      const firstOpenIdx = currentUser.children.findIndex(c => c.age > 5 && !hasCompletedToday('kid', c));
+      const pickIdx = firstOpenIdx >= 0 ? firstOpenIdx : 0;
+      pickKid(currentUser.children[pickIdx], kidGrid.children[pickIdx]);
+    }
+  }
+
+  if (parentGrid) {
+    const pSum = getParentStreakSummary();
+    const quotaPill = document.getElementById('parentQuotaPill');
+    if (quotaPill) quotaPill.textContent = `${pSum.doneTodayCount}/${pSum.totalChildren} Anak Hari Ini`;
+
+    parentGrid.innerHTML = '';
+    currentUser.children.forEach((c, idx) => {
+      const doneToday = hasCompletedToday('parent', c);
+      const card = document.createElement('div');
+      card.className = 'picker-card' + (doneToday ? ' done-today' : '') + (idx === 0 ? ' selected' : '');
+      const statusBadge = doneToday
+        ? `<span class="pill-tag tag-ok">Selesai ✓</span>`
+        : `<span class="pill-tag tag-peach">Siap</span>`;
+      card.innerHTML = `
+        <div class="picker-left">
+          <div class="picker-ava"><img src="${getChildAvatarSrc(c, idx)}" alt="Karakter ${c.name}"></div>
+          <div>
+            <div class="picker-name">${c.name}</div>
+            <div class="picker-sub">${c.age} th • ${c.age <= 5 ? 'Kategori A' : 'Kategori D'}</div>
+          </div>
+        </div>
+        ${statusBadge}
+      `;
+      card.onclick = () => pickParentKid(c, card);
+      parentGrid.appendChild(card);
+    });
+    if (currentUser.children.length > 0) {
+      const firstOpenIdx = currentUser.children.findIndex(c => !hasCompletedToday('parent', c));
+      const pickIdx = firstOpenIdx >= 0 ? firstOpenIdx : 0;
+      pickParentKid(currentUser.children[pickIdx], parentGrid.children[pickIdx]);
+    }
+  }
+}
+
+function pickKid(childObj, el) {
+  playAudio('tap');
+  currentActiveKid = childObj;
+  if (el) {
+    document.querySelectorAll('#kidProfileGrid .picker-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  const titleEl = document.getElementById('kidRouteTitle');
+  const descEl = document.getElementById('kidRouteDesc');
+  const toddlerNotice = document.getElementById('toddlerWarningNotice');
+  const doneNotice = document.getElementById('kidDoneTodayNotice');
+  const btnLaunch = document.getElementById('btnLaunchRocket');
+
+  const isDone = hasCompletedToday('kid', childObj);
+
+  if (childObj.age <= 5) {
+    if (toddlerNotice) toddlerNotice.style.display = 'block';
+    if (doneNotice) doneNotice.style.display = 'none';
+    if (btnLaunch) btnLaunch.style.display = 'none';
+    if (titleEl) titleEl.textContent = `${childObj.name} (${childObj.age} Tahun)`;
+    if (descEl) descEl.textContent = 'Sesuai panduan WHO/IDAI, balita dievaluasi oleh Bunda.';
+    return;
+  }
+
+  activeKidCategory = (childObj.age <= 11) ? 'B' : 'C';
+  if (toddlerNotice) toddlerNotice.style.display = 'none';
+  if (doneNotice) doneNotice.style.display = isDone ? 'block' : 'none';
+  if (btnLaunch) {
+    btnLaunch.style.display = 'flex';
+    btnLaunch.disabled = isDone;
+    btnLaunch.querySelector('span').textContent = isDone ? 'Selesai Hari Ini ✓' : 'Mulai Kuis';
+  }
+
+  if (activeKidCategory === 'B') {
+    if (titleEl) titleEl.textContent = 'Kategori B • Anak SD (6–11 Tahun)';
+    if (descEl) descEl.textContent = '4 soal seru: kontrol HP, emosi, fokus PR & main luar.';
+  } else {
+    if (titleEl) titleEl.textContent = 'Kategori C • Remaja (12–15 Tahun)';
+    if (descEl) descEl.textContent = '4 soal refleksi: FOMO, pola tidur & kesehatan digital.';
+  }
+}
+
+function pickParentKid(childObj, el) {
+  playAudio('tap');
+  currentParentKid = childObj;
+  if (el) {
+    document.querySelectorAll('#parentKidProfileGrid .picker-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  const titleEl = document.getElementById('parentRouteTitle');
+  const descEl = document.getElementById('parentRouteDesc');
+  const doneNotice = document.getElementById('parentDoneTodayNotice');
+  const btnStart = document.getElementById('btnStartParentQuiz');
+
+  const isDone = hasCompletedToday('parent', childObj);
+  activeParentCategory = (childObj.age <= 5) ? 'A' : 'D';
+
+  if (doneNotice) doneNotice.style.display = isDone ? 'block' : 'none';
+  if (btnStart) {
+    btnStart.disabled = isDone;
+    btnStart.querySelector('span').textContent = isDone ? 'Selesai Hari Ini ✓' : 'Mulai Evaluasi';
+  }
+
+  if (activeParentCategory === 'A') {
+    if (titleEl) titleEl.textContent = 'Kategori A • Skrining Balita (0–5 Th)';
+    if (descEl) descEl.textContent = 'Waktu layar WHO, kontak mata, bicara & emosi.';
+  } else {
+    if (titleEl) titleEl.textContent = 'Kategori D • Evaluasi Bunda (6–15 Th)';
+    if (descEl) descEl.textContent = 'Aturan rumah, tidur, fokus belajar & interaksi sosial.';
+  }
+}
+
+function switchToParentModeForToddler() {
+  if (!currentActiveKid) return;
+  pickParentKid(currentActiveKid);
+  startParentQuiz();
+}
+
+/* ==============================================================
+   FLOW KUIS ANAK (ROKET + SOAL + HASIL)
+   ============================================================== */
+function startRocketIntro() {
+  if (!currentActiveKid) return;
+  if (currentActiveKid.age <= 5) {
+    toast('Balita diarahkan ke Evaluasi Bunda');
+    return;
+  }
+  if (hasCompletedToday('kid', currentActiveKid)) {
+    toast('Kuis hari ini sudah selesai! Lanjut besok ya 🌟');
+    return;
+  }
+
+  goScreen('screenLaunchIntro');
+  playAudio('rocket');
+
+  const rocket = document.getElementById('introRocket');
+  const text = document.getElementById('introStatusText');
+  if (rocket) rocket.className = 'rocket-ship';
+  if (text) text.textContent = `Siapkan misi, ${currentActiveKid.name}! 🚀`;
+
+  setTimeout(() => {
+    if (rocket) rocket.classList.add('active-thruster');
+    if (text) text.textContent = 'Hitung mundur... 3... 2... 1...';
+  }, 1000);
+
+  introTimer = setTimeout(() => {
+    if (rocket) rocket.classList.add('fly-up');
+    if (text) text.textContent = 'Meluncur! 🌟';
+    setTimeout(() => {
+      curKidIdx = 0;
+      kidAnswers = [];
+      loadKidQ();
+      goScreen('screenKidQuiz');
+    }, 650);
+  }, 1900);
+}
+
+function skipIntro() {
+  clearTimeout(introTimer);
+  curKidIdx = 0;
+  kidAnswers = [];
+  loadKidQ();
+  goScreen('screenKidQuiz');
+}
+
+function loadKidQ() {
+  const bank = QUESTION_BANK[activeKidCategory];
+  const item = bank.questions[curKidIdx];
+
+  document.getElementById('kidZoneBadge').textContent = `Kategori ${activeKidCategory} • ${item.zone}`;
+  document.getElementById('kidCounterText').textContent = `Soal ${curKidIdx + 1}/${bank.questions.length}`;
+  document.getElementById('kidQuestionText').textContent = `${curKidIdx + 1}. ${item.qShort}`;
+
+  const pct = Math.round(((curKidIdx + 1) / bank.questions.length) * 100);
+  document.getElementById('kidFillBar').style.width = pct + '%';
+
+  const btnBack = document.getElementById('btnKidBack');
+  if (btnBack) btnBack.textContent = curKidIdx === 0 ? 'Batal' : 'Mundur';
+  document.getElementById('btnKidNext').textContent = curKidIdx === bank.questions.length - 1 ? 'Lihat Hasil 🚀' : 'Lanjut ➔';
+
+  const box = document.getElementById('kidOptionsBox');
+  box.innerHTML = '';
+  item.opts.forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'opt-compact' + (kidAnswers[curKidIdx] === opt.val ? ' selected' : '');
+    d.innerHTML = `
+      <div class="opt-ico">${opt.ico}</div>
+      <div class="opt-txt">${opt.txt}</div>
+      <div class="opt-bullet"></div>
+    `;
+    d.onclick = () => {
+      playAudio('tap');
+      box.querySelectorAll('.opt-compact').forEach(x => x.classList.remove('selected'));
+      d.classList.add('selected');
+      kidAnswers[curKidIdx] = opt.val;
+    };
+    box.appendChild(d);
+  });
+}
+
+function speakCurrentKidQ() {
+  const bank = QUESTION_BANK[activeKidCategory];
+  const item = bank.questions[curKidIdx];
+  const btn = document.getElementById('btnSpeechKid');
+  if (btn) btn.classList.add('speaking');
+  speakText(item.qSpeech);
+  setTimeout(() => { if (btn) btn.classList.remove('speaking'); }, 3500);
+}
+
+function nextKidQ() {
+  if (kidAnswers[curKidIdx] === undefined) {
+    toast('Pilih satu jawaban dulu ya ⭐');
+    return;
+  }
+  playAudio('tap');
+  const bank = QUESTION_BANK[activeKidCategory];
+  if (curKidIdx < bank.questions.length - 1) {
+    curKidIdx++;
+    loadKidQ();
+  } else {
+    startRocketOutro();
+  }
+}
+
+function prevKidQ() {
+  playAudio('tap');
+  if (curKidIdx > 0) {
+    curKidIdx--;
+    loadKidQ();
+  } else {
+    goScreen('screenHome');
+  }
+}
+
+function startRocketOutro() {
+  goScreen('screenLaunchOutro');
+  playAudio('rocket');
+  const rocket = document.getElementById('outroRocket');
+  if (rocket) {
+    rocket.className = 'rocket-ship';
+    setTimeout(() => rocket.classList.add('active-thruster'), 350);
+    setTimeout(() => rocket.classList.add('fly-up'), 1000);
+  }
+  setTimeout(() => showKidResult(), 1600);
+}
+
+/* ==============================================================
+   FLOW KUIS MODE ORANG TUA
+   ============================================================== */
+function startParentQuiz() {
+  if (!currentParentKid) return;
+  if (hasCompletedToday('parent', currentParentKid)) {
+    toast('Evaluasi ananda ini sudah selesai hari ini ✓');
+    return;
+  }
+  playAudio('tap');
+  curParentIdx = 0;
+  parentAnswers = [];
+  loadParentQ();
+  goScreen('screenParentQuiz');
+}
+
+function loadParentQ() {
+  const bank = QUESTION_BANK[activeParentCategory];
+  const item = bank.questions[curParentIdx];
+
+  document.getElementById('parentQuizMainTitle').textContent = `Evaluasi • ${currentParentKid.name}`;
+  document.getElementById('parentQuizSubTitle').textContent = bank.title;
+  document.getElementById('parentZoneBadge').textContent = item.zone;
+  document.getElementById('parentCounterText').textContent = `Soal ${curParentIdx + 1}/${bank.questions.length}`;
+  document.getElementById('parentQuestionText').textContent = `${curParentIdx + 1}. ${item.qShort}`;
+
+  const pct = Math.round(((curParentIdx + 1) / bank.questions.length) * 100);
+  document.getElementById('parentFillBar').style.width = pct + '%';
+
+  const btnBack = document.getElementById('btnParentBack');
+  if (btnBack) btnBack.textContent = curParentIdx === 0 ? 'Batal' : 'Mundur';
+  document.getElementById('btnParentNext').textContent = curParentIdx === bank.questions.length - 1 ? 'Lihat Hasil 📊' : 'Lanjut ➔';
+
+  const box = document.getElementById('parentOptionsBox');
+  box.innerHTML = '';
+  item.opts.forEach(opt => {
+    const d = document.createElement('div');
+    d.className = 'opt-compact' + (parentAnswers[curParentIdx] === opt.val ? ' selected' : '');
+    d.innerHTML = `
+      <div class="opt-ico">${opt.ico}</div>
+      <div class="opt-txt">${opt.txt}</div>
+      <div class="opt-bullet"></div>
+    `;
+    d.onclick = () => {
+      playAudio('tap');
+      box.querySelectorAll('.opt-compact').forEach(x => x.classList.remove('selected'));
+      d.classList.add('selected');
+      parentAnswers[curParentIdx] = opt.val;
+    };
+    box.appendChild(d);
+  });
+}
+
+function speakCurrentParentQ() {
+  const bank = QUESTION_BANK[activeParentCategory];
+  const item = bank.questions[curParentIdx];
+  const btn = document.getElementById('btnSpeechParent');
+  if (btn) btn.classList.add('speaking');
+  speakText(item.qSpeech);
+  setTimeout(() => { if (btn) btn.classList.remove('speaking'); }, 3500);
+}
+
+function nextParentQ() {
+  if (parentAnswers[curParentIdx] === undefined) {
+    toast('Pilih salah satu jawaban dulu ya');
+    return;
+  }
+  playAudio('tap');
+  const bank = QUESTION_BANK[activeParentCategory];
+  if (curParentIdx < bank.questions.length - 1) {
+    curParentIdx++;
+    loadParentQ();
+  } else {
+    showParentResult();
+  }
+}
+
+function prevParentQ() {
+  playAudio('tap');
+  if (curParentIdx > 0) {
+    curParentIdx--;
+    loadParentQ();
+  } else {
+    goScreen('screenHome');
+  }
+}
+
+/* ==============================================================
+   HASIL EVALUASI, RADAR SVG, LENCANA & REKOMENDASI ILMIAH
+   ============================================================== */
+function computeProjectedKidStreak(child) {
+  const dates = new Set();
+  historyStore.forEach(item => {
+    if (item.role === 'kid' && item.dateKey && matchHistoryChild(item, child)) {
+      dates.add(item.dateKey);
+    }
+  });
+  dates.add(getTodayKey());
+  return calculateConsecutiveStreak(dates);
+}
+
+function computeProjectedParentStreak() {
+  const dates = new Set();
+  historyStore.forEach(item => {
+    if (item.role === 'parent' && item.dateKey) {
+      dates.add(item.dateKey);
+    }
+  });
+  dates.add(getTodayKey());
+  return calculateConsecutiveStreak(dates);
+}
+
+function showKidResult() {
+  goScreen('screenKidResult');
+  playAudio('victory');
+  triggerConfetti();
+
+  const bank = QUESTION_BANK[activeKidCategory];
+  let rawSum = 0;
+  let axesData = [];
+
+  bank.questions.forEach((q, i) => {
+    const val = kidAnswers[i] || 1;
+    rawSum += val;
+    axesData.push({ label: bank.axesLabels[i], val: Math.round((val / q.maxVal) * 100) });
+  });
+
+  const totalScore = Math.round((rawSum / bank.maxScore) * 100);
+  lastCalculatedScore = totalScore;
+
+  renderRadarSvg('kidResultRadar', axesData);
+
+  document.getElementById('kidResultTitle').textContent = `Hebat, ${currentActiveKid.name}!`;
+  document.getElementById('kidResultDesc').textContent = 'Absensi harianmu tercatat hari ini.';
+
+  const rankTitle = totalScore >= 80 ? 'Ksatria Layar' : (totalScore >= 60 ? 'Penjelajah Layar' : 'Tunas Bertumbuh');
+  document.getElementById('kidResultCategoryTag').textContent = `${rankTitle} • ${totalScore}%`;
+
+  const projectedStreak = computeProjectedKidStreak(currentActiveKid);
+  renderDynamicBadges(totalScore, currentActiveKid, projectedStreak);
+  renderScientificRecommendations('kidAdviceContainer', activeKidCategory, totalScore, kidAnswers);
+
+  const btnSave = document.getElementById('btnSaveKidResult');
+  if (btnSave) { btnSave.disabled = false; btnSave.textContent = '💾 Simpan & Selesai'; }
+}
+
+function showParentResult() {
+  goScreen('screenParentResult');
+  playAudio('victory');
+
+  const bank = QUESTION_BANK[activeParentCategory];
+  let rawSum = 0;
+  let axesData = [];
+
+  bank.questions.forEach((q, i) => {
+    const val = parentAnswers[i] || 1;
+    rawSum += val;
+    axesData.push({ label: bank.axesLabels[i], val: Math.round((val / q.maxVal) * 100) });
+  });
+
+  const totalScore = Math.round((rawSum / bank.maxScore) * 100);
+  lastCalculatedScore = totalScore;
+
+  document.getElementById('parentScoreBadge').textContent = `Skor: ${totalScore}/100`;
+  document.getElementById('parentResultCategoryTag').textContent = `Kategori ${activeParentCategory} • ${currentParentKid.name}`;
+
+  renderRadarSvg('parentResultRadar', axesData);
+
+  const statusTitle = document.getElementById('parentStatusTitle');
+  if (statusTitle) {
+    if (totalScore >= 80) {
+      statusTitle.textContent = 'Pendampingan Prima';
+      statusTitle.style.color = 'var(--ok)';
+    } else if (totalScore >= 60) {
+      statusTitle.textContent = 'Pemantauan Terarah';
+      statusTitle.style.color = 'var(--warn)';
+    } else {
+      statusTitle.textContent = 'Butuh Intervensi Khusus';
+      statusTitle.style.color = 'var(--bad)';
+    }
+  }
+
+  // Info Streak Bunda
+  const projParentStreak = computeProjectedParentStreak();
+  const ms = getEarnedMilestone(projParentStreak);
+  const streakBox = document.getElementById('parentStreakEarnedBox');
+  if (streakBox) {
+    streakBox.style.display = 'block';
+    streakBox.innerHTML = ms
+      ? `🔥 <b>Streak Bunda ${projParentStreak} Hari!</b> Lencana aktif: ${ms.icon} <b>${ms.parentTitle}</b>`
+      : `🔥 <b>Streak Bunda ${projParentStreak} Hari!</b> Lanjut rutin hingga 3 hari untuk raih lencana pertama.`;
+  }
+
+  renderScientificRecommendations('parentAdviceContainer', activeParentCategory, totalScore, parentAnswers);
+
+  const btnSave = document.getElementById('btnSaveParentResult');
+  if (btnSave) { btnSave.disabled = false; btnSave.textContent = '💾 Simpan & Selesai'; }
+}
+
+function renderDynamicBadges(score, childObj, projectedStreak) {
+  const grid = document.getElementById('dynamicKidBadgesGrid');
+  const countTag = document.getElementById('newBadgeCountTag');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const earnedBadges = [];
+  const ms = getEarnedMilestone(projectedStreak);
+
+  earnedBadges.push({
+    ico: '🔥',
+    title: `Streak ${projectedStreak} Hr`,
+    sub: ms ? ms.kidTitle : 'Hadir Hari Ini',
+    bg: '#fde7d2',
+    border: '#f6c293'
+  });
+
+  if (score >= 85) {
+    earnedBadges.push({
+      ico: '⭐',
+      title: 'Ksatria Emas',
+      sub: `Skor ${score}%`,
+      bg: '#fef3dc',
+      border: '#f59e0b'
+    });
+  } else {
+    earnedBadges.push({
+      ico: '🌱',
+      title: 'Penjelajah',
+      sub: 'Misi Tuntas',
+      bg: '#eee8fd',
+      border: '#b8adf0'
+    });
+  }
+
+  if (score > (childObj.bestScore || 0)) {
+    earnedBadges.push({
+      ico: '🏆',
+      title: 'Rekor Baru',
+      sub: `Skor ${score}%`,
+      bg: '#e5f7ee',
+      border: '#6fd3a4'
+    });
+  } else {
+    earnedBadges.push({
+      ico: '✅',
+      title: 'Tepat Waktu',
+      sub: 'Absensi Harian',
+      bg: '#e5f7ee',
+      border: '#6fd3a4'
+    });
+  }
+
+  if (countTag) countTag.textContent = `+${earnedBadges.length} Lencana`;
+
+  earnedBadges.forEach(b => {
+    const card = document.createElement('div');
+    card.style.cssText = `background:${b.bg};border:1.5px solid ${b.border};border-radius:16px;padding:10px 6px;text-align:center;`;
+    card.innerHTML = `
+      <div style="font-size:20px;margin-bottom:3px;">${b.ico}</div>
+      <div style="font-size:10.5px;font-weight:800;color:var(--navy);">${b.title}</div>
+      <div style="font-size:9.5px;font-weight:600;color:var(--mut);margin-top:2px;">${b.sub}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderScientificRecommendations(containerId, catKey, totalScore, answers) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+
+  let recs = [];
+  if (catKey === 'A') {
+    recs.push({
+      badge: '📚 Rujukan: WHO (2019) & Diskominfo Jabar',
+      title: 'Pedoman Batas Waktu Layar Balita',
+      desc: 'WHO merekomendasikan Zero Screen Time untuk anak usia <1 tahun dan maksimal 1 jam/hari untuk usia 2–5 tahun. Paparan pasif berlebih berisiko menghambat stimulasi motorik kasar dan sensorik.',
+      color: 'var(--ok)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Jurnal Al-Muhadzab (2020) & Kemenkes SDIDTK',
+      title: 'Stimulasi Bicara (Speech Delay) & Kontak Mata',
+      desc: 'Hindari tayangan satu arah sebagai pengasuh pengganti. Berikan intervensi stimulasi verbal langsung melalui tatap muka, dongeng interaktif, dan dialog 2 arah untuk merangsang kosakata.',
+      color: 'var(--periwinkle)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Pedoman IDAI (2021) & JIWP (2024)',
+      title: 'Regulasi Emosi & Penanganan Tantrum Digital',
+      desc: 'Jika anak menangis histeris saat gawai dimatikan, terapkan pengalihan bertahap ke mainan sensorik tanpa kekerasan verbal. Jauhkan gawai 1 jam sebelum tidur agar tidur lelap tidak terganggu.',
+      color: 'var(--warn)'
+    });
+  } else if (catKey === 'B') {
+    recs.push({
+      badge: '📚 Rujukan: Standar WHO & Diskominfo Jabar',
+      title: 'Batas Maksimal 2 Jam Rekreasional Harian',
+      desc: 'Batas layar santai anak usia sekolah adalah 2 jam per hari. Bagi waktu dengan cerdas agar otak tetap segar dan anak memiliki waktu bermain mandiri.',
+      color: 'var(--ok)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Pedoman Resmi IDAI (2021)',
+      title: 'Aturan Mata 20-20-20 & Kamar Steril Gawai',
+      desc: 'Tiap 20 menit menatap layar, pandanglah pepohonan sejauh 6 meter selama 20 detik. Letakkan gawai di luar kamar tidur minimal 1 jam sebelum jam istirahat malam.',
+      color: 'var(--periwinkle)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Jurnal Al-Muhadzab (2020) & Modul TUNAS',
+      title: 'Aktivitas Alternatif Fisik di Luar Rumah',
+      desc: 'Salurkan waktu luang ke modul bermain Komunitas TUNAS: bermain sepeda bersama teman, permainan kartu tebak kata, origami, dan kegiatan fisik luar ruang.',
+      color: 'var(--warn)'
+    });
+  } else if (catKey === 'C') {
+    recs.push({
+      badge: '📚 Rujukan: Pedoman Resmi IDAI (2021)',
+      title: 'Detoks Layar Malam & Perlindungan Hormon Melatonin',
+      desc: 'Paparan sinar biru (blue light) gawai larut malam menekan produksi melatonin hingga 50%. Matikan notifikasi dan simpan ponsel di luar kasur 1 jam sebelum tidur malam.',
+      color: 'var(--ok)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Jurnal Ilmiah Wahana Pendidikan (2024)',
+      title: 'Mengatasi FOMO & Tekanan Siber Media Sosial',
+      desc: 'Kurangi konsumsi video pendek berkecepatan tinggi yang memicu kecemasan membandingkan diri. Bangun rasa percaya diri melalui pencapaian hobi nyata di sekolah.',
+      color: 'var(--periwinkle)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Jurnal Al-Muhadzab (2020)',
+      title: 'Mekanisme Koping Stres Sehat (Anti-Escapism)',
+      desc: 'Jangan jadikan ponsel sebagai pelarian tunggal dari masalah. Diskusikan perasaan bersama orang tua atau guru, dan salurkan stres melalui olahraga fisik beregu.',
+      color: 'var(--warn)'
+    });
+  } else if (catKey === 'D') {
+    recs.push({
+      badge: '📚 Rujukan: IDAI (2021) - Family Media Agreement',
+      title: 'Penerapan Kesepakatan Media Keluarga Partisipatif',
+      desc: 'Susun aturan jadwal dan tempat pemakaian gawai bersama anak secara demokratis, bukan dengan larangan sepihak yang memicu konflik harian di rumah.',
+      color: 'var(--ok)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: WHO (2019) & JIWP (2024)',
+      title: 'Pemulihan Rentang Konsentrasi & Suasana Belajar',
+      desc: 'Sterilkan area meja belajar dari notifikasi ponsel saat jam PR. Berikan jeda fisik aktif tiap 30 menit belajar agar rentang konsentrasi anak tetap optimal.',
+      color: 'var(--periwinkle)'
+    });
+    recs.push({
+      badge: '📚 Rujukan: Jurnal Al-Muhadzab (2020) & Komunitas TUNAS',
+      title: 'Pencegahan Isolasi Sosial Melalui Agenda Bersama',
+      desc: 'Libatkan anak dalam kegiatan akhir pekan keluarga dan agenda Komunitas TUNAS untuk menumbuhkan interaksi sosial tatap muka yang hangat.',
+      color: 'var(--warn)'
+    });
+  }
+
+  recs.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'advice-card';
+    card.style.borderLeftColor = r.color;
+    card.innerHTML = `
+      <span class="pill-tag tag-purple" style="font-size:10px;margin-bottom:4px;">${r.badge}</span>
+      <h4>${r.title}</h4>
+      <p>${r.desc}</p>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function renderRadarSvg(svgId, axes) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const cx = 150, cy = 105, maxR = 64;
+  const n = axes.length;
+  const angleStep = (Math.PI * 2) / n;
+
+  let bgWeb = '';
+  [0.5, 1].forEach(lvl => {
+    let pts = [];
+    for (let i = 0; i < n; i++) {
+      const angle = i * angleStep - Math.PI / 2;
+      pts.push(`${cx + Math.cos(angle) * (maxR * lvl)},${cy + Math.sin(angle) * (maxR * lvl)}`);
+    }
+    bgWeb += `<polygon points="${pts.join(' ')}" fill="none" stroke="#dcd6ef" stroke-width="1.2" />`;
+  });
+
+  let spokes = '';
+  let labels = '';
+  let dataPoints = [];
+  axes.forEach((axis, i) => {
+    const angle = i * angleStep - Math.PI / 2;
+    spokes += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(angle) * maxR}" y2="${cy + Math.sin(angle) * maxR}" stroke="#dcd6ef" stroke-width="1" />`;
+
+    const xLabel = cx + Math.cos(angle) * (maxR + 24);
+    const yLabel = cy + Math.sin(angle) * (maxR + 14);
+    labels += `<text x="${xLabel}" y="${yLabel}" fill="#5c5e7a" font-size="8.5" font-weight="700" text-anchor="middle" dominant-baseline="middle">${axis.label}</text>`;
+
+    const rVal = (Math.max(15, Math.min(100, axis.val)) / 100) * maxR;
+    dataPoints.push(`${cx + Math.cos(angle) * rVal},${cy + Math.sin(angle) * rVal}`);
+  });
+
+  const polygonArea = `<polygon points="${dataPoints.join(' ')}" fill="rgba(116,122,216,0.28)" stroke="#747ad8" stroke-width="2.5" />`;
+  svg.innerHTML = bgWeb + spokes + polygonArea + labels;
+}
+
+/* ==============================================================
+   RIWAYAT EVALUASI & SINKRONISASI SUPABASE CLOUD
+   ============================================================== */
+function getLocalHistoryKey(email) {
+  return 'tunas_play_hist_' + (email || 'guest').toLowerCase();
+}
+
+function saveLocalHistoryBackup(email, list) {
+  try { localStorage.setItem(getLocalHistoryKey(email), JSON.stringify(list)); } catch (e) {}
+}
+
+function loadLocalHistoryBackup(email) {
+  try {
+    const raw = localStorage.getItem(getLocalHistoryKey(email));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return [];
+}
+
+async function loadUserHistory(email) {
+  if (!email) {
+    historyStore = [];
+    renderHistory(activeHistoryFilter);
+    return;
+  }
+
+  historyStore = loadLocalHistoryBackup(email);
+  renderHistory(activeHistoryFilter);
+
+  if (isSupabaseConfigured()) {
+    try {
+      const baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+      const childIds = (currentUser && currentUser.children || []).map(c => c.id).filter(Boolean);
+      let url = `${baseUrl}/rest/v1/riwayat_evaluasi?select=id,anak_id,jalur_peran,kategori,skor_persen,status_predikat,lencana,tanggal_evaluasi,anak!inner(nama_anak,umur_tahun,orang_tua_id,orang_tua!inner(email,nama_lengkap_ibu))&order=tanggal_evaluasi.desc&limit=200`;
+      if (childIds.length > 0) {
+        url += `&anak_id=in.(${childIds.join(',')})`;
+      } else {
+        url += `&anak.orang_tua.email=ilike.${encodeURIComponent(email)}`;
+      }
+      const resHist = await fetch(url, { headers: getSupabaseHeaders() });
+      if (resHist.ok) {
+        const rows = await resHist.json();
+        if (Array.isArray(rows)) {
+          const nowMs = Date.now();
+          historyStore = rows.map(r => {
+            const catKey = (r.kategori || 'B').trim();
+            const catLabel = (catKey === 'A') ? 'Kategori A (Balita)' :
+                             ((catKey === 'B') ? 'Kategori B (SD)' :
+                             ((catKey === 'C') ? 'Kategori C (Remaja)' : 'Kategori D (6–15 th)'));
+            const title = (r.jalur_peran === 'kid') ? 'Kuis Anak' : 'Evaluasi Bunda';
+            const namaAnak = r.anak?.nama_anak || 'Ananda';
+            const umurAnak = r.anak?.umur_tahun || '';
+            const dt = r.tanggal_evaluasi ? new Date(r.tanggal_evaluasi) : new Date();
+            const daysAgo = Math.floor((nowMs - dt.getTime()) / (1000 * 60 * 60 * 24));
+            const dateFormatted = dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' +
+                                  dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            return {
+              id: r.id,
+              anakId: r.anak_id,
+              childName: namaAnak,
+              role: r.jalur_peran,
+              category: catLabel,
+              name: `${namaAnak}${umurAnak ? ' (' + umurAnak + ' th)' : ''}`,
+              title: title,
+              score: Number(r.skor_persen),
+              status: r.status_predikat,
+              date: dateFormatted,
+              dateKey: toLocalDateKey(dt),
+              type: (daysAgo <= 7) ? 'minggu' : 'bulan',
+              badge: r.lencana || 'Penjelajah Aktif'
+            };
+          });
+          saveLocalHistoryBackup(email, historyStore);
+          renderHistory(activeHistoryFilter);
+          refreshHomeDashboard();
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn('Gagal mengambil riwayat dari Supabase:', e);
+    }
+  }
+
+  if (window.location.protocol !== 'file:' && !isSupabaseConfigured()) {
+    try {
+      const resHist = await fetch('api.php?action=history&email=' + encodeURIComponent(email));
+      if (resHist.ok) {
+        const dataHist = await resHist.json();
+        if (dataHist.status === 'ok' && Array.isArray(dataHist.history)) {
+          historyStore = dataHist.history;
+          saveLocalHistoryBackup(email, historyStore);
+          renderHistory(activeHistoryFilter);
+          refreshHomeDashboard();
+        }
+      }
+    } catch (e) {}
+  }
+}
+
+function renderHistory(filter = 'all') {
+  activeHistoryFilter = filter;
+  const container = document.getElementById('historyContainer');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const list = historyStore.filter(item => {
+    if (filter === 'all') return true;
+    if (filter === 'kid') return item.role === 'kid';
+    if (filter === 'parent') return item.role === 'parent';
+    return item.type === filter;
+  });
+
+  const countTag = document.getElementById('histCountTag');
+  if (countTag) countTag.textContent = `${list.length} Catatan`;
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="card-clean" style="text-align:center;padding:28px 18px;color:var(--mut);">
+        <div style="font-size:28px;margin-bottom:6px;">📋</div>
+        <div style="font-size:13.5px;font-weight:800;color:var(--navy);">Belum ada riwayat</div>
+        <div style="font-size:12px;margin-top:4px;">Hasil kuis anak & evaluasi Bunda akan muncul di sini.</div>
+      </div>`;
+    return;
+  }
+
+  list.forEach(item => {
+    const isKid = item.role === 'kid';
+    const card = document.createElement('div');
+    card.className = 'history-card ' + (isKid ? 'kid-row' : 'parent-row');
+    card.innerHTML = `
+      <div class="h-top">
+        <div>
+          <span class="pill-tag ${isKid ? 'tag-purple' : 'tag-ok'}" style="margin-bottom:6px;">
+            ${isKid ? '🧒 Anak' : '👩 Bunda'} • ${item.category}
+          </span>
+          <div class="h-title">${item.title} — ${item.name}</div>
+          <div class="h-meta">${item.date}</div>
+        </div>
+        <div class="h-score-pill">${item.score}%</div>
+      </div>
+      <div class="h-bottom">
+        <span class="pill-tag tag-peach">🏅 ${item.badge}</span>
+        <span style="font-size:11.5px;font-weight:700;color:var(--navy);">${item.status}</span>
+      </div>
+    `;
+    card.onclick = () => openHistoryDetail(item);
+    container.appendChild(card);
+  });
+}
+
+function openHistoryDetail(item) {
+  playAudio('tap');
+  document.getElementById('modalHistRole').textContent = (item.role === 'kid' ? '🧒 Kuis Anak' : '👩 Evaluasi Bunda') + ' • ' + item.category;
+  document.getElementById('modalHistTitle').textContent = `${item.title} — ${item.name}`;
+  document.getElementById('modalHistDate').textContent = item.date;
+  document.getElementById('modalHistScore').textContent = item.score + '%';
+  document.getElementById('modalHistBadge').textContent = '🏅 ' + item.badge;
+  document.getElementById('modalHistStatus').textContent = item.status;
+  document.getElementById('historyDetailModal').classList.add('open');
+}
+
+function closeHistoryDetail() {
+  document.getElementById('historyDetailModal').classList.remove('open');
+}
+
+function filterHistory(type, btn) {
+  playAudio('tap');
+  document.querySelectorAll('.filter-chips-row .filter-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderHistory(type);
+}
+
+async function syncDatabaseFromXampp() {
+  if (isSupabaseConfigured()) {
+    try {
+      const baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+      const res = await fetch(`${baseUrl}/rest/v1/orang_tua?select=id,email,password_hash,nama_lengkap_ibu,role,anak(id,nama_anak,umur_tahun,umur_keterangan,kelas_sd,kategori_kuis_anak,streak_kuis,skor_terbaik)&order=id.asc`, {
+        headers: getSupabaseHeaders()
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          rows.forEach(p => {
+            const em = (p.email || '').toLowerCase().trim();
+            if (!em) return;
+            MOCK_ACCOUNTS[em] = {
+              id: p.id,
+              email: em,
+              password: p.password_hash,
+              role: p.role || 'parent',
+              name: 'Ibu ' + p.nama_lengkap_ibu,
+              children: (p.anak || []).map(c => {
+                const cat = (c.kategori_kuis_anak || 'B').trim();
+                const label = (cat === 'A') ? 'Balita (0–5 th)' : ((cat === 'B') ? 'Kategori B (SD)' : 'Kategori C (12–15 th)');
+                return {
+                  id: c.id,
+                  name: c.nama_anak,
+                  age: Number(c.umur_tahun),
+                  ageDetail: c.umur_keterangan,
+                  grade: c.kelas_sd,
+                  category: cat,
+                  label: label,
+                  streak: Number(c.streak_kuis || 0),
+                  bestScore: Number(c.skor_terbaik || 0)
+                };
+              })
+            };
+          });
+        }
+      }
+    } catch (e) {}
+    return;
+  }
+  if (window.location.protocol === 'file:') return;
+  try {
+    const resAcc = await fetch('api.php?action=accounts');
+    if (resAcc.ok) {
+      const dataAcc = await resAcc.json();
+      if (dataAcc.status === 'ok' && dataAcc.accounts) {
+        Object.assign(MOCK_ACCOUNTS, dataAcc.accounts);
+      }
+    }
+  } catch (e) {}
+}
+
+async function postHistoryToDatabase(payload) {
+  if (isSupabaseConfigured()) {
+    try {
+      const baseUrl = SUPABASE_URL.replace(/\/+$/, '');
+      let childObj = (currentUser && currentUser.children || []).find(c =>
+        (payload.anak_id && c.id === payload.anak_id) ||
+        c.name.toLowerCase() === (payload.child_name || '').toLowerCase()
+      );
+      let anakId = childObj ? childObj.id : null;
+
+      if (!anakId) {
+        const resFind = await fetch(`${baseUrl}/rest/v1/anak?nama_anak=ilike.${encodeURIComponent(payload.child_name)}&select=id,streak_kuis,skor_terbaik&limit=1`, {
+          headers: getSupabaseHeaders()
+        });
+        if (resFind.ok) {
+          const found = await resFind.json();
+          if (Array.isArray(found) && found.length > 0) {
+            anakId = found[0].id;
+            childObj = Object.assign(childObj || {}, {
+              id: found[0].id,
+              streak: Number(found[0].streak_kuis || 0),
+              bestScore: Number(found[0].skor_terbaik || 0)
+            });
+          }
+        }
+      }
+
+      if (anakId) {
+        const resIns = await fetch(`${baseUrl}/rest/v1/riwayat_evaluasi`, {
+          method: 'POST',
+          headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
+          body: JSON.stringify({
+            anak_id: anakId,
+            jalur_peran: payload.role,
+            kategori: payload.category,
+            skor_persen: payload.score,
+            status_predikat: payload.status,
+            lencana: payload.badge
+          })
+        });
+
+        if (resIns.ok && payload.role === 'kid') {
+          const newStreak = payload.computedStreak || (Number((childObj && childObj.streak) || 0) + 1);
+          const newBest = Math.max(Number((childObj && childObj.bestScore) || 0), Number(payload.score));
+          if (childObj) {
+            childObj.streak = newStreak;
+            childObj.bestScore = newBest;
+          }
+          await fetch(`${baseUrl}/rest/v1/anak?id=eq.${anakId}`, {
+            method: 'PATCH',
+            headers: getSupabaseHeaders(),
+            body: JSON.stringify({ streak_kuis: newStreak, skor_terbaik: newBest })
+          });
+        }
+
+        if (resIns.ok) return 'supabase';
+      }
+    } catch (e) {
+      console.warn('Gagal menyimpan ke Supabase:', e);
+    }
+  }
+
+  if (window.location.protocol !== 'file:' && !isSupabaseConfigured()) {
+    try {
+      const res = await fetch('api.php?action=save_history', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status === 'ok') return 'mysql';
+      }
+    } catch (e) {}
+  }
+  return false;
+}
+
+async function saveKidResultToHistory() {
+  if (isSavingResult || !currentActiveKid) return;
+  if (hasCompletedToday('kid', currentActiveKid)) {
+    toast('Kuis hari ini sudah tersimpan ✓');
+    goScreen('screenHome');
+    return;
+  }
+
+  isSavingResult = true;
+  playAudio('tap');
+  const btn = document.getElementById('btnSaveKidResult');
+  if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+
+  try {
+    const projectedStreak = computeProjectedKidStreak(currentActiveKid);
+    const ms = getEarnedMilestone(projectedStreak);
+    const statusStr = lastCalculatedScore >= 80 ? 'Ksatria Layar Bijak' : (lastCalculatedScore >= 60 ? 'Penjelajah Bertumbuh' : 'Tunas Istirahat');
+    const badgeStr = ms ? `${ms.kidTitle} (${projectedStreak} Hr)` : (lastCalculatedScore >= 85 ? 'Ksatria Emas' : 'Penjelajah Aktif');
+
+    const newHist = {
+      id: Date.now(),
+      anakId: currentActiveKid.id || null,
+      childName: currentActiveKid.name,
+      role: 'kid',
+      category: `Kategori ${activeKidCategory} (${activeKidCategory === 'B' ? 'SD' : 'Remaja'})`,
+      name: `${currentActiveKid.name} (${currentActiveKid.age} th)`,
+      title: 'Kuis Anak',
+      score: lastCalculatedScore,
+      status: statusStr,
+      date: 'Hari ini, baru saja',
+      dateKey: getTodayKey(),
+      type: 'minggu',
+      badge: badgeStr
+    };
+    historyStore.unshift(newHist);
+    if (currentUser) saveLocalHistoryBackup(currentUser.email, historyStore);
+
+    const savedTarget = await postHistoryToDatabase({
+      anak_id: currentActiveKid.id || null,
+      child_name: currentActiveKid.name,
+      role: 'kid',
+      category: activeKidCategory,
+      score: lastCalculatedScore,
+      status: statusStr,
+      badge: badgeStr,
+      computedStreak: projectedStreak
+    });
+    if (savedTarget && currentUser) await loadUserHistory(currentUser.email);
+
+    toast(savedTarget === 'supabase' ? '☁️ Tersimpan ke Supabase!' : '✅ Tersimpan di Riwayat!');
+    refreshHomeDashboard();
+    goScreen('screenHome');
+  } finally {
+    isSavingResult = false;
+  }
+}
+
+async function saveParentResultToHistory() {
+  if (isSavingResult || !currentParentKid) return;
+  if (hasCompletedToday('parent', currentParentKid)) {
+    toast('Evaluasi ananda hari ini sudah tersimpan ✓');
+    goScreen('screenHome');
+    return;
+  }
+
+  isSavingResult = true;
+  playAudio('tap');
+  const btn = document.getElementById('btnSaveParentResult');
+  if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+
+  try {
+    const projStreak = computeProjectedParentStreak();
+    const ms = getEarnedMilestone(projStreak);
+    const statusStr = lastCalculatedScore >= 80 ? 'Pendampingan Prima' : (lastCalculatedScore >= 60 ? 'Pemantauan Terarah' : 'Intervensi Khusus');
+    const badgeStr = ms ? `${ms.parentTitle} (${projStreak} Hr)` : (lastCalculatedScore >= 80 ? 'Harmoni Keluarga' : 'Evaluasi Terarah');
+
+    const newHist = {
+      id: Date.now(),
+      anakId: currentParentKid.id || null,
+      childName: currentParentKid.name,
+      role: 'parent',
+      category: `Kategori ${activeParentCategory} (${activeParentCategory === 'A' ? 'Balita' : '6–15 th'})`,
+      name: `${currentParentKid.name} (${currentParentKid.age} th)`,
+      title: 'Evaluasi Bunda',
+      score: lastCalculatedScore,
+      status: statusStr,
+      date: 'Hari ini, baru saja',
+      dateKey: getTodayKey(),
+      type: 'minggu',
+      badge: badgeStr
+    };
+    historyStore.unshift(newHist);
+    if (currentUser) saveLocalHistoryBackup(currentUser.email, historyStore);
+
+    const savedTarget = await postHistoryToDatabase({
+      anak_id: currentParentKid.id || null,
+      child_name: currentParentKid.name,
+      role: 'parent',
+      category: activeParentCategory,
+      score: lastCalculatedScore,
+      status: statusStr,
+      badge: badgeStr
+    });
+    if (savedTarget && currentUser) await loadUserHistory(currentUser.email);
+
+    toast(savedTarget === 'supabase' ? '☁️ Tersimpan ke Supabase!' : '✅ Tersimpan di Riwayat!');
+    refreshHomeDashboard();
+    goScreen('screenHome');
+  } finally {
+    isSavingResult = false;
+  }
+}
+
+/* ==============================================================
+   CONFETTI CELEBRATION
+   ============================================================== */
+function triggerConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = c.parentElement.clientWidth;
+  c.height = 360;
+
+  const confettis = [];
+  const colors = ['#747ad8', '#f6c293', '#229965', '#f59e0b', '#ec4899', '#60a5fa'];
+  for (let i = 0; i < 42; i++) {
+    confettis.push({
+      x: Math.random() * c.width,
+      y: Math.random() * -60,
+      r: Math.random() * 5 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10 - 5,
+      tiltSpeed: Math.random() * 0.1 + 0.05,
+      fallSpeed: Math.random() * 2.5 + 2
+    });
+  }
+
+  let step = 0;
+  function update() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    confettis.forEach(p => {
+      p.y += p.fallSpeed;
+      p.tilt += p.tiltSpeed;
+      ctx.beginPath();
+      ctx.lineWidth = p.r / 1.5;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+      ctx.stroke();
+    });
+    step++;
+    if (step < 110) requestAnimationFrame(update);
+    else ctx.clearRect(0, 0, c.width, c.height);
+  }
+  update();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  syncDatabaseFromXampp();
+  updateBottomNav('screenWelcome');
+});
+</script>
+</body>
+</html>
